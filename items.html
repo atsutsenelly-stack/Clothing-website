@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Clothings</title>
+<link rel="stylesheet" href="Miniproject.css">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f6f6f6;
+margin:0;
+}
+
+
+
+
+.clothes-container{
+max-width:1000px;
+margin:5px auto;
+display:flex;
+gap:40px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.clothes-image img{
+width:400px;
+height: 70vh;
+border-radius:10px;
+}
+
+.clothes-details{
+flex:1;
+}
+
+.clothe-title{
+font-size:32px;
+margin-bottom:10px;
+color:#333;
+}
+
+.price{
+font-size:24px;
+color:#f99806;
+margin-bottom:15px;
+}
+
+.rating{
+color: #e06100;
+margin-bottom:10px;
+}
+
+.description{
+color:#666;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+.add-to-cart{
+background: #e06100;
+color:white;
+border:none;
+padding:10px 10rem;
+border-radius:2px;
+font-size:18px;
+cursor:pointer;
+margin: 30px ;
+margin-bottom: 0;
+margin-top: 8px;
+}
+
+.add-to-cart:hover{
+background:#e08b00;
+}
+
+.add-cart{
+background: #e06100;
+color:white;
+border:none;
+padding:10px 10rem;
+border-radius:2px;
+font-size:18px;
+cursor:pointer;
+margin: 30px ;
+margin-bottom: 0;
+margin-top: 8px;
+}
+
+
+.add-cart:hover{
+background:#e08b00;
+}
+
+
+
+
+.size-selection {
+    margin: 18px 0 10px;
+}
+.size-selection label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+}
+.size-selection select {
+    width: 100%;
+    max-width: 220px;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+    <header class="header">
+     
+      <nav class="navbar">
+        <h1 class="logo">Shopping website</h1>
+        <ul class="nav-list">
+           <li><a href="Miniproject.html">Home</a></li>
+           <li><a href="women.html" >Women</a></li>
+             <li><a href="men.html">Men</a></li>
+              <li><a href="kids.html">Kids</a></li>
+        </ul>
+        <div  class="cart">
+         <a class="addCart" href="addCart.html">🛒Cart(<span id="count">0</span>)</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </nav>
+    </header>
+
+
+<div class="clothes-container">
+
+<div class="clothes-image">
+<img class="clothes-img">
+</div>
+
+<div class="clothe-details">
+
+<h1 class="clothe-title"></h1>
+
+<p class="price"></p>
+
+<div class="rating">
+★★★★★ (4.5 Rating)
+</div>
+
+<p class="description">
+A stylish and comfortable piece designed for everyday wear. Made with quality materials to ensure durability and a great fit, it’s perfect for any occasion—whether casual or dressy. A versatile addition to any wardrobe.
+</p>
+
+ 
+<div class="size-selection">
+    <label for="product-size">Select Size:</label>
+    <select id="product-size" required>
+        <option value="">Choose a size</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+    </select>
+</div>
+
+<button class="add-to-cart">Add to Cart</button>
+<button class="add-cart"> My Favorite </button>
+
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

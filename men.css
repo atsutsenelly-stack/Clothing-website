@@ -1,0 +1,294 @@
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f4f4c8;
+    color: #333;
+    line-height: 1.5;
+}
+
+/* Navbar */
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo{
+    font-size: 24px;
+    font-weight: 900;
+    color: #e75608;
+}
+
+.nav-list{
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-list li a{
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-list li a:hover{
+    color: #e75608;
+}
+
+.cart{
+    display: flex;
+    gap: 15px;
+    font-weight: 600;
+}
+
+.cart a{
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s;
+}
+
+.cart a:hover{
+    color: #e75608;
+}
+
+/* Hero */
+.hero{
+    height: 80vh;
+    background-image: url("assets/backround-men.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4); 
+}
+
+.hero-content{
+    position: relative;
+    color: white;
+    z-index: 1;
+}
+
+.hero-content h1{
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-content p{
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.shop-btn{
+    background-color: #e75608;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+
+.shop-btn:hover{
+    background-color: #c74c07;
+}
+
+/* Sections */
+h2{
+    margin: 40px 20px 20px 20px;
+    font-size: 28px;
+    color: #e75608;
+}
+
+/* Products Grid */
+.product-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 0 20px 40px 20px;
+}
+
+.product-card{
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card img{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-card h3{
+    font-size: 16px;
+    margin: 10px 15px 5px 15px;
+    color: #333;
+}
+
+.dollar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px 15px 15px;
+}
+
+.dollar h4{
+    color: #e75608;
+    font-weight: bold;
+}
+
+.dollar button{
+    padding: 8px 14px;
+    border: none;
+    background-color: #e75608;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.dollar button:hover{
+    background-color: #c74c07;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px){
+    .hero-content h1{
+        font-size: 36px;
+    }
+
+    .hero-content p{
+        font-size: 18px;
+    }
+
+    .product-card img{
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px){
+    .hero-content h1{
+        font-size: 28px;
+    }
+
+    .product-card img{
+        height: 200px;
+    }
+
+    h2{
+        font-size: 24px;
+        margin-left: 15px;
+    }
+}
+
+
+/* Normal Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s ease; /* smooth transition when sticky */
+    z-index: 1000;
+}
+
+/* Sticky state (added by your JS) */
+.navbar.sticky {
+    position: fixed;   /* stick to top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.8rem 2rem; /* slightly smaller padding if you like */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    background-color: white;
+}
+
+
+
+.footer{
+    background: #111;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer h2{
+    color: #e75608;
+    margin-bottom: 10px;
+}
+
+.footer p{
+    margin: 5px 0;
+}
+
+.copy{
+    margin-top: 15px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Wishlist heart button */
+
+.product-card {
+    position: relative;
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.wishlist-btn.active {
+    color: #e53935;
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.1);
+}
+

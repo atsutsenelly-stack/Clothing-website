@@ -1,0 +1,90 @@
+/* NellyShop: search and filter controls */
+.shop-tools {
+    margin: 30px 20px 35px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+.shop-tools-heading { margin-bottom: 18px; }
+.shop-tools-heading h2 { margin-bottom: 6px; color: #333; }
+.shop-tools-heading p { color: #666; font-size: 14px; }
+
+.shop-filter-controls {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(130px, 1fr)) auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filter-field span {
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d7d7d7;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    outline: none;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: #e75608;
+    box-shadow: 0 0 0 2px rgba(231, 86, 8, 0.12);
+}
+
+#clearFilters {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #e75608;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#clearFilters:hover { background: #c94b06; }
+.filter-results { margin-top: 14px; color: #555; font-size: 14px; }
+
+.no-products-message {
+    margin-top: 12px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #fff5ef;
+    color: #8a3b12;
+    text-align: center;
+}
+
+/* Make sure hidden products/sections stay hidden despite page card styles. */
+[hidden] { display: none !important; }
+
+@media (max-width: 900px) {
+    .shop-filter-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-field { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+    .shop-tools { margin: 22px 12px 28px; padding: 16px; }
+    .shop-filter-controls { grid-template-columns: 1fr; }
+    .search-field { grid-column: auto; }
+    #clearFilters { width: 100%; }
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men</title>
+    <link rel="stylesheet" href="men.css">
+    <link rel="stylesheet" href="search-filter.css">
+</head>
+<body>
+    <header class="header">
+      <nav class="navbar">
+        <h1 class="logo">NellyShop</h1>
+        <ul class="nav-list">
+           <li><a href="Miniproject.html">Home</a></li>
+           <li><a href="#suit" >Suits</a></li>
+            <li><a href="#trousers">Trousers</a></li>
+             <li><a href="#2piece">2 piece</a></li>
+        </ul>
+        <div  class="cart">
+          <a class="addCart" href="addCart.html">🛒Cart(<span id="count">0</span>)</a>
+          <a href="wishlist.html">
+    ♥ Wishlist (<span id="wishlist-count">0</span>)
+</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </nav>
+
+    </header>
+     
+
+        <section class="hero">
+        <div class="hero-content">
+            <h1 class="discount"> 30% Discount On All Sales</h1>
+            <p id="discover">Discover amazing products at unbeatable prices.</p>
+            <a href="#two" class="shop-btn">Shop Now</a>
+        </div>
+    </section>
+    <section class="shop-tools">
+
+    <div class="shop-tools-heading">
+        <h2>Find Your Style</h2>
+        <p>Search for an item or narrow down the products below.</p>
+    </div>
+
+    <div class="shop-filter-controls">
+
+        <label class="filter-field search-field">
+            <span>Search products</span>
+            <input type="search" id="productSearch"
+                   placeholder="e.g. dress, suit, Ankara...">
+        </label>
+
+        <label class="filter-field">
+            <span>Category</span>
+            <select id="categoryFilter">
+                <option value="all">All categories</option>
+            </select>
+        </label>
+
+        <label class="filter-field">
+            <span>Minimum price (GH₵)</span>
+            <input type="number" id="minPrice"
+                   min="0" placeholder="0">
+        </label>
+
+        <label class="filter-field">
+            <span>Maximum price (GH₵)</span>
+            <input type="number" id="maxPrice"
+                   min="0" placeholder="No limit">
+        </label>
+
+        <button type="button" id="clearFilters">
+            Clear filters
+        </button>
+
+    </div>
+
+    <p class="filter-results" id="filterResults"></p>
+
+    <p class="no-products-message" id="noProductsMessage" hidden>
+        No products match your search. Try changing or clearing your filters.
+    </p>
+
+</section>
+
+
+    <section id="two">
+
+         <section id="suit">
+        <h2>Suits</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="assets/men-2.jpg">
+                <h3 class="name">White Suit</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵100</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/men 3.jpg">
+                <h3 class="name">Red Suit </h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵150</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+              <div class="product-card">
+                <img src="assets/men-4.jpg">
+                <h3 class="name"> Pink Suit</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵110</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 6.jpg">
+                <h3 class="name">Yellow Suit</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵130</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 10.jpg">
+                <h3 class="name">Brown Suit</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵90</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/men 28.jpg">
+                <h3 class="name"> Orange Suit</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵100</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 26.jpg">
+                <h3 class="name">White Suit</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵200</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/men 16.jpg">
+                <h3 class="name">Red Suit </h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵180</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+              <div class="product-card">
+                <img src="assets/men 18.jpg">
+                <h3 class="name">Blue Suit</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵140</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 22.jpg">
+                <h3 class="name">Violet Suit</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵130</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+           
+        </div>
+    </section>
+
+
+     <section id="trousers">
+        <h2>Trousers</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="assets/men 1.jpg">
+                <h3 class="name">Baggy trousers</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵80</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/men 7.jpg">
+                <h3 class="name">Loose joggers </h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵70</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+              <div class="product-card">
+                <img src="assets/men 11.jpg">
+                <h3 class="name"> Light Brown trousers</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵60</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 9.jpg">
+                <h3 class="name">Blue trousers</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵70</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 14.jpg">
+                <h3 class="name">Gray joggers</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵60</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/men-15.jpg">
+                <h3 class="name">Gray trousers</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵70</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 25.jpg">
+                <h3 class="name">Brown Trousers</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵50</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/men 27.jpg">
+                <h3 class="name">Stripe joggers </h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵80</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+              <div class="product-card">
+                <img src="assets/men-15.jpg">
+                <h3 class="name">Gray trousers</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵70</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/men 17.jpg">
+                <h3 class="name">Loose trousers</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵80</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            
+        </div>
+    </section>
+
+    <section id="2piece">
+        <h2>2 piece</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="assets/2-delige.jpg">
+                <h3 class="name">White two piece</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵90</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/Casual 2 piece.jpg">
+                <h3 class="name">Brown two piece </h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵80</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+              <div class="product-card">
+                <img src="assets/coofandy.jpg">
+                <h3 class="name">Gray two piece</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/Manfinity.jpg">
+                <h3 class="name">Casual wear</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/Zipper jacket.jpg">
+                <h3 class="name">Spring Fall wear</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/brown wear.jpg">
+                <h3 class="name">Dark Brown wear</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵60</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/white 2 piece.jpg">
+                <h3 class="name">Manfinity</h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+                <div class="product-card">
+                <img src="assets/black two piece.jpg">
+                <h3 class="name"> Black Casual 2 piece </h3>
+                 <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+              <div class="product-card">
+                <img src="assets/Gray two piece.jpg">
+                <h3 class="name"></h3>Gray two piece</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+             <div class="product-card">
+                <img src="assets/Red 2 piece.jpg">
+                <h3 class="name">Wine two piece</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    </section>
+
+   
+    
+    <footer class="footer" id="contact">
+
+    <div class="footer-content">
+        <h2>NellyShop</h2>
+
+        <p>
+            Your one-stop destination for fashionable clothing for
+            women, men and kids.
+        </p>
+
+        <p>Email: nellyshop@email.com</p>
+        <p>Phone: +233 53 678 0351</p>
+        <p>Location: Ghana</p>
+
+        <p class="copy">
+            © 2026 NellyShop. All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+    
+
+    <script src="script.js"></script>
+    <script src="search-filter.js"></script>
+    <script src="wishlist.js"></script>
+
+</body>
+</html>

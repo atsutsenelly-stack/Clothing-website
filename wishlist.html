@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | NellyShop</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        header h1 {
+            color: #e75608;
+            margin: 0;
+        }
+
+        header a {
+            color:  #e75608;
+            text-decoration: none;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 35px 0;
+            color:#e75608;
+        }
+
+        #wishlistContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 25px;
+        }
+
+        .wishlist-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .wishlist-item img {
+            width: 500px;
+            height: 70vh;
+            object-fit: cover;
+        }
+
+        .wishlist-details {
+            padding: 15px;
+        }
+
+        .wishlist-details h3 {
+            margin: 5px 0 10px;
+        }
+
+        .wishlist-details p {
+            font-weight: bold;
+        }
+
+        .remove-wishlist {
+            padding: 10px 15px;
+            background: #e75608;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #emptyWishlist {
+            text-align: center;
+            color: #777;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>NellyShop</h1>
+        <a href="Miniproject.html">Continue Shopping</a>
+    </header>
+
+    <h2>My Wishlist ♥</h2>
+
+    <p id="emptyWishlist">
+        Your wishlist is empty. Start adding your favourite outfits!
+    </p>
+
+    <div id="wishlistContainer"></div>
+
+    <script src="wishlist.js"></script>
+
+</body>
+</html>
