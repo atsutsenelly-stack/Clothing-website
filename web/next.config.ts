@@ -38,7 +38,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     // Same-origin API: cookies stay first-party; the backend sees the client IP via X-Forwarded-For
     // (run uvicorn with --proxy-headers --forwarded-allow-ips=<this server's IP>).
-    return [{ source: "/api/v1/:path*", destination: `${API_URL}/api/v1/:path*` }];
+    // /media lets PUBLIC_API_URL be this site's own origin (single public domain) as well as the API's.
+    return [
+      { source: "/api/v1/:path*", destination: `${API_URL}/api/v1/:path*` },
+      { source: "/media/:path*", destination: `${API_URL}/media/:path*` },
+    ];
   },
   async headers() {
     return [
