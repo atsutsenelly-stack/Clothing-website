@@ -14,7 +14,7 @@ describe("mobile API client", () => {
   let fetchMock: jest.Mock;
   beforeEach(async () => {
     fetchMock = jest.fn();
-    global.fetch = fetchMock;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
     await clearTokens();
   });
 
@@ -50,7 +50,7 @@ describe("mobile API client", () => {
 
   it("turns API errors and network failures into readable messages", async () => {
     fetchMock.mockResolvedValueOnce(json(422, { detail: "Please check the highlighted fields.", errors: [{ field: "address.phone", message: "Invalid phone" }] }));
-    const err = await api("/checkout", { method: "POST", body: {} }).catch((e) => e);
+    const err = (await api("/checkout", { method: "POST", body: {} }).catch((e: unknown) => e)) as ApiError;
     expect(err).toBeInstanceOf(ApiError);
     expect(err.fieldError("phone")).toBe("Invalid phone");
     fetchMock.mockRejectedValueOnce(new TypeError("Network request failed"));
