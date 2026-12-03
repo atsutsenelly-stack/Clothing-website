@@ -54,7 +54,7 @@ def parse_page(page: str) -> list[dict]:
     pattern = re.compile(
         r'<img src="(?:\.\./)?(assets/[^"]+)"[^>]*>\s*'
         r'<h3 class="name">(.*?)<div class="dollar">\s*<h4 class="price">(.*?)</h4>',
-        re.S,
+        re.DOTALL,
     )
     cards = []
     for img, name_frag, price_frag in pattern.findall(text):

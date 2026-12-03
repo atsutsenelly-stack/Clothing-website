@@ -38,7 +38,7 @@ export default function WishlistPage() {
               </Link>
               <button
                 type="button"
-                onClick={() => toggleWishlist(p)}
+                onClick={() => void toggleWishlist(p)}
                 className="absolute right-2 top-2 rounded-full bg-white/90 p-2 shadow-sm hover:text-danger"
                 aria-label={`Remove ${p.name} from wishlist`}
               >

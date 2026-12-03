@@ -1,6 +1,6 @@
 """Login sessions: refresh-token rotation with reuse detection, and cookie handling."""
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from fastapi import Request, Response
 from sqlalchemy import select, update
@@ -116,4 +116,4 @@ def is_mobile(request: Request) -> bool:
 
 
 def now_utc() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)

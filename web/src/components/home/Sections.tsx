@@ -3,7 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { ProductGrid } from "@/components/product/ProductCard";
-import { getProducts, getPromotions } from "@/lib/api";
+import { Stars } from "@/components/product/Reviews";
+import { getProducts, getPromotions, getReviewHighlights } from "@/lib/api";
 import type { ProductFilters } from "@/lib/types";
 
 /** Fetch at request time (never at build time); hide the section if the API is unavailable. */
@@ -80,6 +81,35 @@ export async function PromotionBanners() {
           </div>
         </Link>
       ))}
+    </section>
+  );
+}
+
+/** Real customer reviews (approved, 4★+). Hidden entirely until there are some — no invented testimonials. */
+export async function Testimonials() {
+  const reviews = await safe(() => getReviewHighlights(3));
+  if (!reviews?.length) return null;
+  return (
+    <section className="container-page py-16" aria-labelledby="testimonials-heading">
+      <p className="eyebrow mb-2 text-center">Loved by our customers</p>
+      <h2 id="testimonials-heading" className="text-center text-3xl font-semibold sm:text-4xl">What shoppers are saying</h2>
+      <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        {reviews.map((r) => (
+          <li key={r.id} className="flex flex-col bg-white p-6">
+            <Stars value={r.rating} />
+            <blockquote className="mt-4 flex-1 font-display text-xl leading-snug">&ldquo;{r.title || r.body}&rdquo;</blockquote>
+            {r.title && r.body && <p className="mt-3 line-clamp-3 text-sm text-ink-soft">{r.body}</p>}
+            <p className="mt-4 text-xs text-muted">
+              {r.author}
+              {r.product_slug && (
+                <>
+                  {" "}on <Link href={`/product/${r.product_slug}`} className="underline underline-offset-2">{r.product_name}</Link>
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

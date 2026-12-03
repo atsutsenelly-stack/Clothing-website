@@ -17,17 +17,17 @@ os.environ["MEDIA_DIR"] = os.path.join(_tmp, "media")
 os.environ["DELIVERY_FEE_GHS"] = "20"
 os.environ["FREE_DELIVERY_THRESHOLD_GHS"] = "500"
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from sqlalchemy import select  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import select
 
-import app.models  # noqa: E402,F401
-from app.core.rate_limit import limiter  # noqa: E402
-from app.core.security import hash_password  # noqa: E402
-from app.db.session import Base, SessionLocal, engine, utcnow  # noqa: E402
-from app.main import app  # noqa: E402
-from app.models.user import Role, User  # noqa: E402
-from app.services import email as mail  # noqa: E402
+import app.models
+from app.core.rate_limit import limiter
+from app.core.security import hash_password
+from app.db.session import Base, SessionLocal, engine, utcnow
+from app.main import app
+from app.models.user import Role, User
+from app.services import email as mail
 
 PASSWORD = "Sup3r-secure-pass"
 

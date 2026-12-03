@@ -1,6 +1,9 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// Guest shopper: the store keeps the bag in localStorage.
+vi.mock("@/context/auth", () => ({ useAuth: () => ({ user: null, loading: false }) }));
 
 import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { StoreProvider, useStore } from "@/context/store";
@@ -54,9 +57,9 @@ describe("ProductPurchase", () => {
     await user.click(screen.getByRole("radio", { name: "S" }));
     await user.click(screen.getByRole("button", { name: "Increase quantity" }));
     await user.click(screen.getByRole("button", { name: "Add to bag" }));
-    expect(screen.getByTestId("cart")).toHaveTextContent("2|14000|161x2");
+    expect(await screen.findByText("2|14000|161x2")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Added to bag|Add to bag/ }));
-    expect(screen.getByTestId("cart")).toHaveTextContent("4|28000|161x4");
+    expect(await screen.findByText("4|28000|161x4")).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem("ns_cart_v1")!)[0].quantity).toBe(4);
   });
 
@@ -64,6 +67,18 @@ describe("ProductPurchase", () => {
     const user = setup();
     const heart = screen.getByRole("button", { name: "Add to wishlist" });
     await user.click(heart);
-    expect(screen.getByRole("button", { name: "Remove from wishlist" })).toHaveAttribute("aria-pressed", "true");
+    expect(await screen.findByRole("button", { name: "Remove from wishlist" })).toHaveAttribute("aria-pressed", "true");
+  });
+});
+
+describe("isPaystackUrl", () => {
+  it("only allows Paystack's hosted checkout over HTTPS", async () => {
+    const { isPaystackUrl } = await import("@/components/checkout/CheckoutForm");
+    expect(isPaystackUrl("https://checkout.paystack.com/abc123")).toBe(true);
+    expect(isPaystackUrl("http://checkout.paystack.com/abc123")).toBe(false);
+    expect(isPaystackUrl("https://paystack.com.evil.example/abc")).toBe(false);
+    expect(isPaystackUrl("https://evilpaystack.com/abc")).toBe(false);
+    expect(isPaystackUrl("javascript:alert(1)")).toBe(false);
+    expect(isPaystackUrl("not a url")).toBe(false);
   });
 });

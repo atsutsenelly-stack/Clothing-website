@@ -7,6 +7,7 @@ import { ProductGrid } from "@/components/product/ProductCard";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
+import { Reviews } from "@/components/product/Reviews";
 import { getProduct, getRelated } from "@/lib/api";
 import { formatCedis } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -133,6 +134,7 @@ async function ProductContent({ params }: { params: PageProps<"/product/[slug]">
         </div>
       </div>
 
+      <Reviews slug={product.slug} productName={product.name} />
       <Suspense fallback={null}>
         <Related slug={product.slug} />
       </Suspense>

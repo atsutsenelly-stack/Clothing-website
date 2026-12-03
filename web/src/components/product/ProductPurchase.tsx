@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { MAX_QTY, useStore, type SavedProduct } from "@/context/store";
+import { ApiClientError } from "@/lib/client";
 import type { ProductDetail } from "@/lib/types";
 
 export function ProductPurchase({ product }: { product: ProductDetail }) {
@@ -31,12 +32,16 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
   const selected = product.variants.find((v) => v.variant_id === variantId) ?? null;
   const wished = isWishlisted(product.id);
 
-  function onAdd() {
+  const [busy, setBusy] = useState(false);
+
+  async function onAdd() {
     if (!selected) {
       setError("Please select a size.");
       return;
     }
-    addToCart(
+    setBusy(true);
+    try {
+      await addToCart(
       {
         variant_id: selected.variant_id,
         product_slug: product.slug,
@@ -46,16 +51,25 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
         price_pesewas: product.price_pesewas,
       },
       qty,
-    );
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 3500);
+      );
+      setAdded(true);
+      window.setTimeout(() => setAdded(false), 3500);
+    } catch (e) {
+      setError(e instanceof ApiClientError ? e.message : "Could not add to your bag. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
+
+  const toggleWish = () => {
+    toggleWishlist(saved).catch(() => setError("Could not update your wishlist. Please try again."));
+  };
 
   if (product.variants.length === 0 || !product.in_stock) {
     return (
       <div className="mt-8 space-y-3">
         <p className="font-semibold text-danger">Currently sold out</p>
-        <WishButton wished={wished} onClick={() => toggleWishlist(saved)} wide />
+        <WishButton wished={wished} onClick={toggleWish} wide />
       </div>
     );
   }
@@ -111,7 +125,7 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
             <Plus className="size-4" />
           </button>
         </div>
-        <button type="button" onClick={onAdd} className="btn-primary flex-1">
+        <button type="button" onClick={onAdd} className="btn-primary flex-1" disabled={busy}>
           {added ? (
             <>
               <Check className="size-4" /> Added to bag
@@ -120,7 +134,7 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
             "Add to bag"
           )}
         </button>
-        <WishButton wished={wished} onClick={() => toggleWishlist(saved)} />
+        <WishButton wished={wished} onClick={toggleWish} />
       </div>
       <p role="status" className="min-h-5 text-sm text-forest">
         {added && (

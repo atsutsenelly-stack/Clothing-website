@@ -9,14 +9,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sqlalchemy import select  # noqa: E402
+from sqlalchemy import select
 
-import app.models  # noqa: E402,F401
-from app.core.security import hash_password  # noqa: E402
-from app.db.session import SessionLocal, utcnow  # noqa: E402
-from app.models.user import ROLE_ADMIN, Role, User  # noqa: E402
-from app.schemas.auth import validate_password_strength  # noqa: E402
-from app.services.audit import audit  # noqa: E402
+import app.models  # noqa: F401
+from app.core.security import hash_password
+from app.db.session import SessionLocal, utcnow
+from app.models.user import ROLE_ADMIN, Role, User
+from app.schemas.auth import validate_password_strength
+from app.services.audit import audit
 
 
 def main() -> int:

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { NewsletterForm } from "@/components/home/NewsletterForm";
-import { ProductRow, PromotionBanners, RowSkeleton } from "@/components/home/Sections";
+import { ProductRow, PromotionBanners, RowSkeleton, Testimonials } from "@/components/home/Sections";
 import { departments } from "@/lib/site";
 
 // Values carried over from the original NellyShop "What We Offer" section.
@@ -144,6 +144,10 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <Suspense fallback={null}>
+        <Testimonials />
+      </Suspense>
 
       {/* Newsletter */}
       <section className="container-page py-20 text-center">

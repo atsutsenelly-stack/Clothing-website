@@ -16,13 +16,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from PIL import Image, ImageOps  # noqa: E402
-from sqlalchemy import select  # noqa: E402
+from PIL import Image, ImageOps
+from sqlalchemy import select
 
-import app.models  # noqa: E402,F401
-from app.core.config import get_settings  # noqa: E402
-from app.db.session import SessionLocal  # noqa: E402
-from app.models.catalog import Category, Product, ProductImage, ProductVariant, Size  # noqa: E402
+import app.models  # noqa: F401
+from app.core.config import get_settings
+from app.db.session import SessionLocal
+from app.models.catalog import Category, Product, ProductImage, ProductVariant, Size
 
 BACKEND = Path(__file__).resolve().parents[1]
 ROOT = BACKEND.parent

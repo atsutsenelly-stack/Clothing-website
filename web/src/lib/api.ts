@@ -1,6 +1,6 @@
 import "server-only";
 
-import type { Category, ProductDetail, ProductFilters, ProductPage, ProductCard, Promotion } from "./types";
+import type { Category, ProductDetail, ProductFilters, ProductPage, ProductCard, Promotion, Review } from "./types";
 
 /** Server-side base URL of the FastAPI backend (never exposed to the browser). */
 const API_URL = (process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "");
@@ -42,6 +42,8 @@ export const getRelated = (slug: string, limit = 4) =>
   get<ProductCard[]>(`/products/${encodeURIComponent(slug)}/related?limit=${limit}`);
 
 export const getPromotions = (placement?: string) => get<Promotion[]>(`/promotions${query({ placement })}`);
+
+export const getReviewHighlights = (limit = 6) => get<Review[]>(`/reviews/highlights?limit=${limit}`);
 
 /** Find a category (department or sub-category) by slug in the category tree. */
 export function findCategory(tree: Category[], slug: string): { category: Category; parent: Category | null } | null {

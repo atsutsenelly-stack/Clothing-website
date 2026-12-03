@@ -5,9 +5,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 
+import { OrderList } from "@/components/account/OrderList";
+import { VerifyBanner } from "@/components/account/VerifyBanner";
 import { Field, FormAlert, PasswordField, passwordProblem } from "@/components/auth/forms";
 import { useAuth } from "@/context/auth";
 import { api, ApiClientError } from "@/lib/client";
+import { GHANA_REGIONS } from "@/lib/site";
 import type { Address, User } from "@/lib/types";
 
 const TABS = [
@@ -30,7 +33,8 @@ function Account() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
   const params = useSearchParams();
-  const [tab, setTab] = useState<Tab>("profile");
+  const initialTab = TABS.find((t) => t.id === params.get("tab"))?.id ?? "profile";
+  const [tab, setTab] = useState<Tab>(initialTab);
 
   useEffect(() => {
     if (!loading && !user) router.replace("/login?next=/account");
@@ -43,7 +47,7 @@ function Account() {
       <p className="eyebrow">My account</p>
       <h1 className="mt-2 text-4xl font-semibold">Hello, {user.first_name}</h1>
       {params.get("welcome") && <div className="mt-6"><FormAlert tone="success" message="Welcome to NellyShop! Your account has been created." /></div>}
-      {!user.email_verified && <VerifyBanner />}
+      {!user.email_verified && <div className="mt-6"><VerifyBanner /></div>}
 
       <div className="mt-8 grid gap-10 md:grid-cols-[220px_1fr]">
         <nav aria-label="Account sections">
@@ -81,35 +85,11 @@ function Account() {
         </nav>
         <section className="min-w-0">
           {tab === "profile" && <ProfileForm user={user} />}
-          {tab === "orders" && <Orders />}
+          {tab === "orders" && <OrderList />}
           {tab === "addresses" && <Addresses />}
           {tab === "security" && <ChangePassword />}
         </section>
       </div>
-    </div>
-  );
-}
-
-function VerifyBanner() {
-  const [msg, setMsg] = useState("");
-  return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-gold bg-gold/10 px-4 py-3 text-sm">
-      <span>{msg || "Please confirm your email address — we sent you a link when you registered."}</span>
-      {!msg && (
-        <button
-          type="button"
-          className="font-semibold underline underline-offset-4"
-          onClick={async () => {
-            try {
-              setMsg((await api<{ message: string }>("/auth/resend-verification", { method: "POST" })).message);
-            } catch (e) {
-              setMsg(e instanceof ApiClientError ? e.message : "Could not send the email. Try again later.");
-            }
-          }}
-        >
-          Resend link
-        </button>
-      )}
     </div>
   );
 }
@@ -159,24 +139,7 @@ function ProfileForm({ user }: { user: User }) {
   );
 }
 
-function Orders() {
-  return (
-    <div>
-      <h2 className="text-2xl font-semibold">Order history</h2>
-      <div className="mt-6 border border-dashed border-stone px-6 py-12 text-center">
-        <Package className="mx-auto size-10 text-muted" aria-hidden />
-        <p className="mt-4 text-ink-soft">You haven&apos;t placed any orders yet.</p>
-        <Link href="/shop" className="btn-primary mt-6">Start shopping</Link>
-      </div>
-    </div>
-  );
-}
-
 const EMPTY_ADDRESS = { full_name: "", phone: "", line1: "", line2: "", city: "", region: "", digital_address: "", is_default: false };
-const REGIONS = [
-  "Greater Accra", "Ashanti", "Central", "Eastern", "Western", "Western North", "Volta", "Oti",
-  "Northern", "Savannah", "North East", "Upper East", "Upper West", "Bono", "Bono East", "Ahafo",
-];
 
 function Addresses() {
   const [items, setItems] = useState<Address[] | null>(null);
@@ -232,7 +195,7 @@ function Addresses() {
             <label htmlFor="region" className="label">Region</label>
             <select id="region" required className="field" value={d.region} onChange={set("region")} aria-invalid={!!errors.region}>
               <option value="">Select region</option>
-              {REGIONS.map((r) => <option key={r}>{r}</option>)}
+              {GHANA_REGIONS.map((r) => <option key={r}>{r}</option>)}
             </select>
             {errors.region && <p className="mt-1 text-xs text-danger">{errors.region}</p>}
           </div>

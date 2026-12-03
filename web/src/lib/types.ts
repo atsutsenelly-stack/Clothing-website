@@ -94,3 +94,91 @@ export type ProductFilters = {
 };
 
 export type FieldError = { field: string | null; message: string };
+
+export type QuoteLine = {
+  variant_id: number;
+  product_slug: string;
+  name: string;
+  size: string;
+  colour: string | null;
+  image: string | null;
+  unit_price_pesewas: number;
+  quantity: number;
+  line_total_pesewas: number;
+  available: boolean;
+  stock_ok: boolean;
+  problem: string | null;
+};
+
+export type Quote = {
+  lines: QuoteLine[];
+  subtotal_pesewas: number;
+  discount_pesewas: number;
+  delivery_fee_pesewas: number;
+  total_pesewas: number;
+  coupon_code: string | null;
+  coupon_error: string | null;
+  problems: string[];
+  ok: boolean;
+};
+
+export type OrderStatus = "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded";
+
+export type OrderSummary = {
+  number: string;
+  status: OrderStatus;
+  payment_status: "unpaid" | "paid" | "failed" | "refunded";
+  total_pesewas: number;
+  item_count: number;
+  created_at: string;
+};
+
+export type Order = Omit<OrderSummary, "item_count"> & {
+  currency: string;
+  subtotal_pesewas: number;
+  discount_pesewas: number;
+  delivery_fee_pesewas: number;
+  email: string;
+  ship_full_name: string;
+  ship_phone: string;
+  ship_line1: string;
+  ship_line2: string | null;
+  ship_city: string;
+  ship_region: string;
+  ship_digital_address: string | null;
+  tracking_number: string | null;
+  notes: string | null;
+  items: {
+    product_name: string;
+    product_sku: string;
+    size_label: string;
+    colour_name: string | null;
+    image_url: string | null;
+    unit_price_pesewas: number;
+    quantity: number;
+    line_total_pesewas: number;
+  }[];
+  history: { status: OrderStatus; note: string | null; created_at: string }[];
+};
+
+export type Review = {
+  id: number;
+  rating: number;
+  title: string;
+  body: string;
+  author: string;
+  verified_purchase: boolean;
+  created_at: string;
+  product_name: string | null;
+  product_slug: string | null;
+};
+
+export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
+  pending_payment: "Awaiting payment",
+  paid: "Paid",
+  processing: "Processing",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+  refunded: "Refunded",
+};
