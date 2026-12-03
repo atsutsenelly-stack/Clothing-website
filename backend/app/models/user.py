@@ -59,8 +59,8 @@ class RefreshToken(TimestampMixin, Base):
     ip: Mapped[str | None] = mapped_column(String(64))
 
 
-TOKEN_VERIFY_EMAIL = "verify_email"
-TOKEN_RESET_PASSWORD = "reset_password"
+TOKEN_VERIFY_EMAIL = "verify_email"  # noqa: S105 - a token type label, not a secret
+TOKEN_RESET_PASSWORD = "reset_password"  # noqa: S105 - a token type label, not a secret
 
 
 class UserToken(TimestampMixin, Base):

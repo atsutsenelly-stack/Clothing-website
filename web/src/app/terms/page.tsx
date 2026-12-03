@@ -3,13 +3,13 @@ import Link from "next/link";
 
 import { StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "Terms & conditions", description: "The terms that apply when you shop with NellyShop." };
+export const metadata: Metadata = { title: "Terms & conditions", description: "The terms that apply when you shop with Nellora." };
 
 export default function TermsPage() {
   return (
     <StaticPage eyebrow="Policies" title="Terms & conditions" updated="December 2026">
       <h2>About these terms</h2>
-      <p>These terms apply when you use the NellyShop website and app and when you buy from us. By placing an order you agree to them.</p>
+      <p>These terms apply when you use the Nellora website and app and when you buy from us. By placing an order you agree to them.</p>
       <h2>Your account</h2>
       <p>Keep your password secret and tell us immediately if you think someone else has used your account. You must provide accurate information.</p>
       <h2>Prices and payment</h2>

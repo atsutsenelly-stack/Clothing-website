@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { StaticPage } from "@/components/content/StaticPage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact us", description: "Get in touch with NellyShop by phone, WhatsApp or email." };
+export const metadata: Metadata = { title: "Contact us", description: "Get in touch with Nellora by phone, WhatsApp or email." };
 
 export default function ContactPage() {
   const items = [

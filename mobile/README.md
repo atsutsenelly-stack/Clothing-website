@@ -1,4 +1,4 @@
-# NellyShop mobile app
+# Nellora mobile app
 
 React Native + Expo (SDK 58, TypeScript, Expo Router). It uses the same FastAPI backend as the website.
 
@@ -45,7 +45,7 @@ npx expo-doctor
   the bag, creates the order and returns Paystack's hosted page, which opens in a secure browser session
   (`WebBrowser.openAuthSessionAsync`). The app only opens `https://*.paystack.com` URLs.
 - After paying, Paystack redirects to the website's `/checkout/callback?app=1`, which hands over to
-  `nellyshop://payment?reference=…`. **Returning to the app does not mark anything as paid** — the
+  `nellora://payment?reference=…`. **Returning to the app does not mark anything as paid** — the
   Payment screen asks the API, which verifies the transaction (reference, amount, currency, status) with
   Paystack. The Paystack webhook confirms it independently.
 - The Paystack secret key is never in the app. Anything in `EXPO_PUBLIC_*` is public.

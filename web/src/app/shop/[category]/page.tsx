@@ -13,7 +13,7 @@ export async function generateMetadata(props: PageProps<"/shop/[category]">): Pr
   const name = names[category] ?? "Shop";
   return {
     title: name,
-    description: `Shop ${name} at NellyShop. Quality fashion at affordable prices in Ghana cedis.`,
+    description: `Shop ${name} at Nellora. Quality fashion at affordable prices in Ghana cedis.`,
     alternates: { canonical: `/shop/${category}` },
   };
 }

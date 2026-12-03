@@ -1,4 +1,4 @@
-# NellyShop — Security notes
+# Nellora — Security notes
 
 This file lists the protections that are in place, the assumptions they depend on, and the risks
 that remain. These controls reduce risk; they do not make the system completely secure. Review
@@ -37,8 +37,11 @@ this list before going live and whenever the deployment changes.
   GHS) or after a signed webhook says so.
 * Webhooks are rejected unless the `x-paystack-signature` HMAC-SHA512 matches. They are processed
   idempotently: replaying an event cannot take payment twice or reduce stock twice.
-* Stock is reserved when the order is placed (row locks on Postgres) and released if the payment
-  fails or is abandoned.
+* Stock is checked at checkout but only **taken when the payment is confirmed**, under a row lock
+  on Postgres, so it never goes below zero. Unpaid orders hold no stock. If two shoppers pay for
+  the last item at the same moment, both payments succeed at Paystack. The second order is marked
+  paid and flagged `order.stock_shortfall` in the audit log, and the owner refunds or restocks it.
+  Cancelling or refunding a paid order puts its stock back.
 * The web and mobile apps only follow payment URLs on `https://*.paystack.com`.
 * Use Paystack **test** keys (`sk_test_…`) in development. Never make real charges while testing.
 
@@ -81,7 +84,7 @@ this list before going live and whenever the deployment changes.
 |---|---|---|
 | Rate limiter is in memory | With several API instances (or after a restart) the limits reset or are split per instance. | Move the limiter storage to Redis before scaling out. |
 | CSP allows `'unsafe-inline'` scripts | Next.js inline scripts need it unless nonces are used; it weakens XSS protection. | Move to a nonce-based CSP via Next.js middleware. |
-| Postgres-specific behaviour is untested | Tests run on SQLite. Row locking (`SELECT … FOR UPDATE`) for stock only takes effect on Postgres, and SQLite does not exercise it. | Run `pytest` against a Neon test branch with `TEST_DATABASE_URL` before launch. |
+| Postgres behaviour needs re-testing after changes | The everyday test run uses SQLite, which ignores row locks. The first Neon run (3 Dec 2026) caught a bug that would have stopped every payment being confirmed on Postgres; it is fixed, and all 76 tests now pass on Neon, including two that confirm payments simultaneously. | Re-run `pytest` with `TEST_DATABASE_URL` set to the Neon test branch after any change to checkout, payments, stock or the database layer. |
 | Webhook needs a public HTTPS URL | Without it, payments are confirmed only when the shopper returns and the page verifies. If they close the tab, the order stays pending until someone checks. | Set the webhook URL in the Paystack dashboard once deployed (see DEPLOYMENT.md). |
 | Refunds are manual | There is no refund flow in the app. Marking an order "refunded" only records it. | Issue refunds in the Paystack dashboard, then update the order. |
 | No 2FA for admins | A phished admin password gives full store access. | Add TOTP for admin accounts; use strong unique passwords meanwhile. |

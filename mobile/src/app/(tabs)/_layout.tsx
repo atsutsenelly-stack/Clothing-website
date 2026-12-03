@@ -17,7 +17,7 @@ export default function TabLayout() {
         headerShadowVisible: false,
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "NellyShop", tabBarLabel: "Home",
+      <Tabs.Screen name="index" options={{ title: "Nellora", tabBarLabel: "Home",
         tabBarIcon: ({ focused, size }) => <TabIcon name="home-outline" focused={focused} size={size} /> }} />
       <Tabs.Screen name="shop" options={{ title: "Shop",
         tabBarIcon: ({ focused, size }) => <TabIcon name="search-outline" focused={focused} size={size} /> }} />

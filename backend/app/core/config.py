@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     environment: Literal["development", "test", "production"] = "development"
-    database_url: str = "postgresql+psycopg://nellyshop:nellyshop@localhost:5432/nellyshop"
+    database_url: str = "postgresql+psycopg://nellora:nellora@localhost:5432/nellora"
 
     jwt_secret: str = Field(default="", repr=False)
     jwt_algorithm: str = "HS256"
@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     paystack_base_url: str = "https://api.paystack.co"
 
     email_backend: Literal["console", "smtp", "memory"] = "console"
-    email_from: str = "NellyShop <no-reply@example.com>"
+    email_from: str = "Nellora <no-reply@example.com>"
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_username: str = ""

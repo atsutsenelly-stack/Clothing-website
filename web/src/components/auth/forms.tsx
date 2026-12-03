@@ -34,7 +34,7 @@ function useFormErrors() {
       setErrors(fieldErrors);
       setFormError(Object.keys(fieldErrors).length ? "" : err.message);
     } else {
-      setFormError("We couldn't reach NellyShop. Check your connection and try again.");
+      setFormError("We couldn't reach Nellora. Check your connection and try again.");
     }
   };
   return { errors, setErrors, formError, setFormError, fromApi };

@@ -3,11 +3,11 @@ import Link from "next/link";
 
 import { StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "About us", description: "NellyShop brings affordable, stylish fashion for women, men and kids, including beautiful African prints." };
+export const metadata: Metadata = { title: "About us", description: "Nellora brings affordable, stylish fashion for women, men and kids, including beautiful African prints." };
 
 export default function AboutPage() {
   return (
-    <StaticPage eyebrow="Our story" title="About NellyShop" intro="At NellyShop, we bring you the latest fashion for women, men and kids at affordable prices.">
+    <StaticPage eyebrow="Our story" title="About Nellora" intro="At Nellora, we bring you the latest fashion for women, men and kids at affordable prices.">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/about-rack.webp" alt="A rail of colourful clothing" className="my-8 aspect-square w-full max-w-md object-cover" />
       <p>

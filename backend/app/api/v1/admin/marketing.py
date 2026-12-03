@@ -203,4 +203,4 @@ def export_subscribers(request: Request, db: DB, admin: AdminUser):
     audit(db, "newsletter.exported", actor_id=admin.id, request=request)
     db.commit()
     return Response(buf.getvalue(), media_type="text/csv; charset=utf-8",
-                    headers={"Content-Disposition": 'attachment; filename="nellyshop-subscribers.csv"', "Cache-Control": "no-store"})
+                    headers={"Content-Disposition": 'attachment; filename="nellora-subscribers.csv"', "Cache-Control": "no-store"})

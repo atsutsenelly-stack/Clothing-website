@@ -18,7 +18,7 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
   if (!product) return { title: "Product not found" };
   const description =
     product.description.slice(0, 155) ||
-    `${product.name} — ${product.category.name} at NellyShop for ${formatCedis(product.price_pesewas)}. Shop online in Ghana.`;
+    `${product.name} — ${product.category.name} at Nellora for ${formatCedis(product.price_pesewas)}. Shop online in Ghana.`;
   return {
     title: product.name,
     description,

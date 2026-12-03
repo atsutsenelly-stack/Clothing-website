@@ -43,6 +43,11 @@ def _make_engine(url: str):
             dbapi_conn.execute("PRAGMA foreign_keys=ON")
 
         return eng
+    # Hosted Postgres (Neon) drops idle connections and sits across the internet: recycle pooled
+    # connections before its idle cut-off and use TCP keepalives so a dead link is noticed quickly
+    # (pool_pre_ping above replaces any connection that died while it was unused).
+    kwargs["pool_recycle"] = 240
+    kwargs["connect_args"] = {"keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10, "keepalives_count": 5}
     return create_engine(url, **kwargs)
 
 

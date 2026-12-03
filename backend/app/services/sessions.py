@@ -38,7 +38,7 @@ def issue_session(db: Session, user: User, request: Request, family_id: str | No
 
 
 def rotate_refresh_token(db: Session, raw_token: str, request: Request) -> tuple[User, str, str]:
-    row = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == hash_token(raw_token)).with_for_update())
+    row = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == hash_token(raw_token)).with_for_update(of=RefreshToken))
     if row is None:
         raise InvalidRefreshToken
     if row.revoked_at is not None:

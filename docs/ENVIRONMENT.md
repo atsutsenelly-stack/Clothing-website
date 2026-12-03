@@ -21,7 +21,7 @@ values, and **never commit the real file**: `.gitignore` excludes `.env*` except
 | `PAYSTACK_PUBLIC_KEY` | no | empty | Not needed by the current redirect checkout; kept for completeness. |
 | `PAYSTACK_BASE_URL` | no | `https://api.paystack.co` | Only change it for local testing against a fake Paystack. |
 | `EMAIL_BACKEND` | yes | `console` | `console` prints emails to the log; `smtp` sends them; `memory` is for tests. |
-| `EMAIL_FROM` | for smtp | `NellyShop <no-reply@example.com>` | Sender address. Must be allowed by your SMTP provider. |
+| `EMAIL_FROM` | for smtp | `Nellora <no-reply@example.com>` | Sender address. Must be allowed by your SMTP provider. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_STARTTLS` | for smtp | – / `587` / – / – / `true` | Mail provider settings. |
 | `DELIVERY_FEE_GHS` | no | `0` | Flat delivery fee in cedis. **To be confirmed by the store owner.** |
 | `FREE_DELIVERY_THRESHOLD_GHS` | no | `0` | Orders at or above this subtotal get free delivery; `0` turns the rule off. |

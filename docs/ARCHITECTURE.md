@@ -1,4 +1,4 @@
-# NellyShop — Architecture & Design (Phase 2)
+# Nellora — Architecture & Design (Phase 2)
 
 ## 1. System overview
 
@@ -123,7 +123,7 @@ Interactive docs: `/api/docs` (disabled in production unless enabled explicitly)
 
 Built from the strongest ideas in the reference projects (Haru Fashion's lean header, wishlist-first cards,
 pagination, keyboard accessibility and PWA; the multi-page category structure of Merlin Fashion;
-the wishlist/cart flows of "Modimal"), with an original NellyShop identity:
+the wishlist/cart flows of "Modimal"), with an original Nellora identity:
 
 * **Palette** — Ivory `#FAF7F2` background · Ink `#1C1917` text · Terracotta `#B4532A` primary
   (an evolution of the legacy orange `#E75608`) · Kente Gold `#C8A165` accent · Forest `#2F5D50` for success/African-print highlights · Stone `#E7E1D8` borders.

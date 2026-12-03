@@ -6,7 +6,7 @@ TEST_DATABASE_URL to a PostgreSQL URL to run the identical suite against Postgre
 import os
 import tempfile
 
-_tmp = tempfile.mkdtemp(prefix="nellyshop-test-")
+_tmp = tempfile.mkdtemp(prefix="nellora-test-")
 os.environ["ENVIRONMENT"] = "test"
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{_tmp}/test.sqlite3"
 os.environ["EMAIL_BACKEND"] = "memory"
@@ -42,8 +42,13 @@ def schema():
 @pytest.fixture(autouse=True)
 def fresh_db(schema):
     with engine.begin() as conn:
-        for table in reversed(Base.metadata.sorted_tables):
-            conn.execute(table.delete())
+        if engine.dialect.name == "postgresql":
+            # One round trip instead of one per table (matters on a remote database such as Neon).
+            names = ", ".join(f'"{t.name}"' for t in Base.metadata.sorted_tables)
+            conn.exec_driver_sql(f"TRUNCATE {names} RESTART IDENTITY CASCADE")
+        else:
+            for table in reversed(Base.metadata.sorted_tables):
+                conn.execute(table.delete())
     with SessionLocal() as db:
         db.add_all([Role(name="customer"), Role(name="admin")])
         db.commit()

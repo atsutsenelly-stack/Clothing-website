@@ -1,4 +1,4 @@
-"""Build backend/data/catalog.json from the legacy NellyShop site — no invented data.
+"""Build backend/data/catalog.json from the legacy Nellora site — no invented data.
 
 Sources (both from the original project):
   * legacy/backend-express/products.js  → product ID, name, category, price (the trusted catalogue)
@@ -105,7 +105,7 @@ def main() -> int:
     for p in out:
         shared.setdefault(p["image"], []).append(p["sku"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"source": "legacy NellyShop site", "products": out}, indent=2, ensure_ascii=False) + "\n",
+    OUT.write_text(json.dumps({"source": "legacy Nellora site", "products": out}, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
     print(f"Wrote {len(out)} products to {OUT}")
     for img, skus in shared.items():

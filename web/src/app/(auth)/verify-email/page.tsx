@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <h1 className="text-4xl font-semibold">Confirm your email</h1>
-      <p className="mb-8 mt-2 text-ink-soft">Thanks for joining NellyShop.</p>
+      <p className="mb-8 mt-2 text-ink-soft">Thanks for joining Nellora.</p>
       <Suspense fallback={<div className="h-64 animate-pulse bg-stone/40" />}>
         <VerifyEmail />
       </Suspense>

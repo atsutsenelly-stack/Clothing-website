@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "NellyShop",
-    "slug": "nellyshop",
+    "name": "Nellora",
+    "slug": "nellora",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nellyshop.app"
+      "bundleIdentifier": "com.nellora.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.nellyshop.app"
+      "package": "com.nellora.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,7 +35,7 @@
       ],
       "expo-font"
     ],
-    "scheme": "nellyshop",
+    "scheme": "nellora",
     "experiments": {
       "typedRoutes": true
     }

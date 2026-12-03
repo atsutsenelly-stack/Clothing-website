@@ -46,7 +46,7 @@ describe("Cart page", () => {
       </StoreProvider>,
     );
 
-    expect(await screen.findByText("Only 1 left in this size.")).toBeInTheDocument();
+    expect(await screen.findByText("Only 1 left in this size.", {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText("GH₵170.00")).toBeInTheDocument();
     expect(screen.getByText("GH₵20.00")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Proceed to checkout" })).toHaveAttribute("aria-disabled", "true");

@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <h1 className="text-4xl font-semibold">Create your account</h1>
-      <p className="mb-8 mt-2 text-ink-soft">Join NellyShop for faster checkout, order tracking and your wishlist.</p>
+      <p className="mb-8 mt-2 text-ink-soft">Join Nellora for faster checkout, order tracking and your wishlist.</p>
       <Suspense fallback={<div className="h-64 animate-pulse bg-stone/40" />}>
         <RegisterForm />
       </Suspense>

@@ -29,8 +29,8 @@ export function Header() {
           </button>
         </div>
 
-        <Link href="/" className="font-display text-2xl font-semibold tracking-wide sm:text-3xl" aria-label="NellyShop home">
-          Nelly<span className="text-terracotta">Shop</span>
+        <Link href="/" className="font-display text-2xl font-semibold tracking-wide sm:text-3xl" aria-label="Nellora home">
+          Nell<span className="text-terracotta">ora</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -181,7 +181,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       >
         <div className="flex h-16 items-center justify-between border-b border-stone px-4">
           <span className="font-display text-2xl font-semibold">
-            Nelly<span className="text-terracotta">Shop</span>
+            Nell<span className="text-terracotta">ora</span>
           </span>
           <button type="button" onClick={onClose} className="p-2" aria-label="Close menu">
             <X className="size-5" />

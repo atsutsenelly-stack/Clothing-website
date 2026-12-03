@@ -46,7 +46,7 @@ function Account() {
     <div className="container-page py-10">
       <p className="eyebrow">My account</p>
       <h1 className="mt-2 text-4xl font-semibold">Hello, {user.first_name}</h1>
-      {params.get("welcome") && <div className="mt-6"><FormAlert tone="success" message="Welcome to NellyShop! Your account has been created." /></div>}
+      {params.get("welcome") && <div className="mt-6"><FormAlert tone="success" message="Welcome to Nellora! Your account has been created." /></div>}
       {!user.email_verified && <div className="mt-6"><VerifyBanner /></div>}
 
       <div className="mt-8 grid gap-10 md:grid-cols-[220px_1fr]">

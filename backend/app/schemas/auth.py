@@ -7,7 +7,7 @@ _NAME_RE = re.compile(r"^[^\x00-\x1f<>]{1,80}$")
 _PHONE_RE = re.compile(r"^\+?[0-9 ()-]{7,20}$")
 
 # A small deny-list of extremely common passwords (complements the length rule).
-_COMMON = {"password", "password1", "12345678", "123456789", "qwerty123", "iloveyou", "nellyshop", "11111111"}
+_COMMON = {"password", "password1", "12345678", "123456789", "qwerty123", "iloveyou", "nellora", "11111111"}
 
 
 def validate_password_strength(pw: str) -> str:
@@ -134,7 +134,7 @@ class AuthOut(BaseModel):
     # Only populated for the mobile app (X-Client-Type: mobile); browsers use httpOnly cookies.
     access_token: str | None = None
     refresh_token: str | None = None
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105 - OAuth token type name, not a secret
 
 
 class MessageOut(BaseModel):

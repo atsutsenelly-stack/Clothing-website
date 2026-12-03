@@ -9,7 +9,7 @@ import { API_URL } from "./config";
  *   device keychain/keystore (expo-secure-store), never in plain storage.
  * - On a 401 it rotates the refresh token once and retries.
  */
-const REFRESH_KEY = "nellyshop.refresh";
+const REFRESH_KEY = "nellora.refresh";
 let accessToken: string | null = null;
 let refreshing: Promise<boolean> | null = null;
 let onSessionExpired: (() => void) | null = null;
@@ -90,7 +90,7 @@ export async function api<T>(path: string, opts: Options = {}): Promise<T> {
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
     });
   } catch {
-    throw new ApiError(0, "Can't reach NellyShop. Check your internet connection and try again.");
+    throw new ApiError(0, "Can't reach Nellora. Check your internet connection and try again.");
   }
 
   if (res.status === 401 && opts.retry !== false && opts.auth !== false && !path.startsWith("/auth/")) {

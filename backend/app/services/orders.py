@@ -30,7 +30,7 @@ from app.services.audit import audit
 from app.services.paystack import VerifyResult
 from app.services.pricing import Quote
 
-log = logging.getLogger("nellyshop.orders")
+log = logging.getLogger("nellora.orders")
 
 # Allowed admin transitions (payment-driven transitions happen in this module only).
 TRANSITIONS: dict[str, set[str]] = {
@@ -59,7 +59,7 @@ class PaymentMismatch(Exception):
 
 
 def new_order_number() -> str:
-    return f"NS{utcnow():%y%m%d}-{secrets.token_hex(3).upper()}"
+    return f"NL{utcnow():%y%m%d}-{secrets.token_hex(3).upper()}"
 
 
 def new_payment_reference(order_number: str) -> str:
@@ -123,11 +123,16 @@ def add_payment(db: Session, order: Order) -> Payment:
 
 
 def _lock_order(db: Session, order_id: int) -> Order:
-    return db.scalar(select(Order).where(Order.id == order_id).with_for_update().execution_options(populate_existing=True))
+    return db.scalar(select(Order).where(Order.id == order_id).with_for_update(of=Order).execution_options(populate_existing=True))
 
 
-def finalize_successful_payment(db: Session, payment: Payment, result: VerifyResult, source: str) -> Order:
-    """Mark the order paid after checking the verified transaction. Idempotent. Caller commits."""
+def finalize_successful_payment(db: Session, payment: Payment, result: VerifyResult, source: str) -> tuple[Order, bool]:
+    """Mark the order paid after checking the verified transaction. Idempotent. Caller commits.
+
+    Returns (order, newly_paid). newly_paid is True only for the one request that confirmed the
+    payment, so the caller sends the confirmation email once even when the webhook and the
+    shopper's return arrive at the same moment.
+    """
     if result.status != "success":
         raise PaymentMismatch(f"status={result.status}")
     if result.reference != payment.reference:
@@ -138,8 +143,10 @@ def finalize_successful_payment(db: Session, payment: Payment, result: VerifyRes
         raise PaymentMismatch(f"amount {result.amount} != {payment.amount_pesewas}")
 
     order = _lock_order(db, payment.order_id)
-    if payment.status == "success" and order.payment_status == "paid":
-        return order  # already processed (webhook + redirect, retries…)
+    # Another request may have confirmed this payment while we waited for the lock: re-read it.
+    db.refresh(payment)
+    if payment.status == "success":
+        return order, False  # already processed (webhook + redirect, retries…)
 
     payment.status = "success"
     payment.channel = result.channel
@@ -152,7 +159,7 @@ def finalize_successful_payment(db: Session, payment: Payment, result: VerifyRes
         # A second, different successful payment for an already-paid order: keep it for refund.
         audit(db, "payment.duplicate", entity_type="order", entity_id=order.number,
               note=f"Extra successful payment {payment.reference}; refund required")
-        return order
+        return order, False
 
     was_cancelled = order.status == "cancelled"
     order.payment_status = "paid"
@@ -175,7 +182,7 @@ def finalize_successful_payment(db: Session, payment: Payment, result: VerifyRes
         cart.items.clear()
     audit(db, "payment.success", entity_type="order", entity_id=order.number,
           changes={"reference": payment.reference, "amount": payment.amount_pesewas, "source": source})
-    return order
+    return order, True
 
 
 def _commit_stock(db: Session, order: Order) -> list[str]:
@@ -186,7 +193,7 @@ def _commit_stock(db: Session, order: Order) -> list[str]:
     variants = {
         v.id: v
         for v in db.scalars(
-            select(ProductVariant).where(ProductVariant.id.in_(variant_ids)).with_for_update()
+            select(ProductVariant).where(ProductVariant.id.in_(variant_ids)).with_for_update(of=ProductVariant)
         ).all()
     }
     for item in order.items:
@@ -229,7 +236,7 @@ def change_status(db: Session, order: Order, new_status: str, *, actor: User, no
 
 def _restock(db: Session, order: Order) -> None:
     ids = [i.variant_id for i in order.items if i.variant_id]
-    variants = {v.id: v for v in db.scalars(select(ProductVariant).where(ProductVariant.id.in_(ids)).with_for_update())}
+    variants = {v.id: v for v in db.scalars(select(ProductVariant).where(ProductVariant.id.in_(ids)).with_for_update(of=ProductVariant))}
     for item in order.items:
         if item.variant_id in variants:
             variants[item.variant_id].stock += item.quantity

@@ -14,7 +14,7 @@ export default function Page() {
       <Suspense fallback={<div className="h-64 animate-pulse bg-stone/40" />}>
         <LoginForm />
       </Suspense>
-      <p className="mt-8 text-center text-sm">New to NellyShop? <Link href="/register" className="font-semibold underline underline-offset-4">Create an account</Link></p>
+      <p className="mt-8 text-center text-sm">New to Nellora? <Link href="/register" className="font-semibold underline underline-offset-4">Create an account</Link></p>
     </>
   );
 }

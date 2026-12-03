@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "Returns & refunds", description: "NellyShop's returns and refunds policy." };
+export const metadata: Metadata = { title: "Returns & refunds", description: "Nellora's returns and refunds policy." };
 
 export default function ReturnsPage() {
   return (

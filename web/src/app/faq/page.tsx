@@ -3,12 +3,12 @@ import Link from "next/link";
 
 import { StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "FAQ", description: "Answers to common questions about ordering, payment, delivery, sizing and returns at NellyShop." };
+export const metadata: Metadata = { title: "FAQ", description: "Answers to common questions about ordering, payment, delivery, sizing and returns at Nellora." };
 
 const faqs: { id?: string; q: string; a: React.ReactNode }[] = [
-  { q: "How do I place an order?", a: <>Choose your item and size, add it to your bag, then go to checkout. You will need a NellyShop account so you can track your order.</> },
-  { q: "Which payment methods do you accept?", a: <>Payments are processed securely by Paystack. Depending on what is enabled, you can pay with Mobile Money or a debit/credit card. NellyShop never sees or stores your card details.</> },
-  { q: "Is it safe to pay on NellyShop?", a: <>Yes. Your payment is handled on Paystack&apos;s secure page, and we only mark an order as paid after confirming the payment directly with Paystack.</> },
+  { q: "How do I place an order?", a: <>Choose your item and size, add it to your bag, then go to checkout. You will need a Nellora account so you can track your order.</> },
+  { q: "Which payment methods do you accept?", a: <>Payments are processed securely by Paystack. Depending on what is enabled, you can pay with Mobile Money or a debit/credit card. Nellora never sees or stores your card details.</> },
+  { q: "Is it safe to pay on Nellora?", a: <>Yes. Your payment is handled on Paystack&apos;s secure page, and we only mark an order as paid after confirming the payment directly with Paystack.</> },
   { id: "sizing", q: "How do I choose my size?", a: <>Our clothing is available in sizes S to XXL (availability varies by item). If you are unsure, <Link href="/contact" className="underline">contact us</Link> with your measurements and we will help you choose.</> },
   { q: "How much is delivery and how long does it take?", a: <>Delivery charges are shown at checkout before you pay. See our <Link href="/shipping" className="underline">shipping &amp; delivery policy</Link>.</> },
   { q: "Can I return or exchange an item?", a: <>Please read our <Link href="/returns" className="underline">returns &amp; refunds policy</Link> and contact us with your order number.</> },

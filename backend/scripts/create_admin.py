@@ -40,7 +40,7 @@ def main() -> int:
             except ValueError as e:
                 print(e)
                 return 1
-            user = User(email=email, password_hash=hash_password(pw), first_name="Admin", last_name="NellyShop",
+            user = User(email=email, password_hash=hash_password(pw), first_name="Admin", last_name="Nellora",
                         role_id=role.id, email_verified_at=utcnow())
             db.add(user)
             print(f"Created administrator {email}.")

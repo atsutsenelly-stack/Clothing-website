@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { StaticPage } from "@/components/content/StaticPage";
 
-export const metadata: Metadata = { title: "Shipping & delivery", description: "How NellyShop delivers orders within Ghana." };
+export const metadata: Metadata = { title: "Shipping & delivery", description: "How Nellora delivers orders within Ghana." };
 
 export default function ShippingPage() {
   return (

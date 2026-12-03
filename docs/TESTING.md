@@ -4,8 +4,8 @@
 
 | App | Command (from the app folder) | What it covers |
 |---|---|---|
-| Backend | `pytest -q` | 74 tests: auth, sessions and CSRF, catalogue, cart pricing, coupons, checkout, Paystack verification and webhooks (signature, idempotency, amount mismatch), stock, orders, reviews, newsletter, the admin API (permissions, uploads, audit log). |
-| Backend | `ruff check app scripts tests` | Lint, including security rules (bandit). |
+| Backend | `pytest -q` | 76 tests (2 of them run only on Postgres: simultaneous payment confirmations and the last item bought twice at once): auth, sessions and CSRF, catalogue, cart pricing, coupons, checkout, Paystack verification and webhooks (signature, idempotency, amount mismatch), stock, orders, reviews, newsletter, the admin API (permissions, uploads, audit log). |
+| Backend | `ruff check app scripts tests` | Lint, including bug-pattern (B) and security (S, from bandit) rules; settings in `ruff.toml`. |
 | Backend | `pip-audit -r requirements.txt` | Known vulnerabilities in dependencies. |
 | Website | `npm test` | 28 Vitest tests: store data validation, cart and payment-URL checks, components, admin helpers. |
 | Website | `npm run typecheck`, `npm run lint`, `npm run build` | TypeScript, ESLint, production build. |
@@ -22,7 +22,9 @@ $env:TEST_DATABASE_URL = "<connection string of a Neon *test* branch>"
 pytest -q
 ```
 
-The suite creates and drops its tables, so never point it at production data.
+The suite creates and drops its tables, so never point it at production data. Over the internet it is slow
+(about 20 minutes from Ghana to a Frankfurt database, against about 2 minutes on SQLite), but it is the only
+run that exercises Postgres row locking, which SQLite ignores.
 
 ## Paying in test mode
 
@@ -43,7 +45,7 @@ server to verify. To try webhooks, expose the API with a tunnel (for example `cl
 - [ ] Browse, filter, search and sort; product pages show the right photos and prices
       (both "Gray trousers" listings, `men-016` and `men-019`, appear separately)
 - [ ] The guest bag merges into the account at sign-in; an out-of-stock size cannot be ordered
-- [ ] A test payment succeeds; a cancelled payment leaves the order unpaid and releases its stock
+- [ ] A test payment succeeds and takes the stock; an abandoned payment leaves the order unpaid and the stock untouched
 - [ ] Admin: change stock and price, upload a photo, change order status (the customer gets an
       email), create a coupon, moderate a review, export the newsletter; each appears in the audit log
 - [ ] A non-admin account gets "Administrators only" at `/admin` and `403` from `/api/v1/admin/*`

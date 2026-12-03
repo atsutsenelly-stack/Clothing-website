@@ -27,7 +27,7 @@ const columns = [
     ],
   },
   {
-    title: "NellyShop",
+    title: "Nellora",
     links: [
       { name: "About us", href: "/about" },
       { name: "Privacy policy", href: "/privacy" },
@@ -48,7 +48,7 @@ export function Footer() {
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr]">
         <div>
           <p className="font-display text-3xl font-semibold text-ivory">
-            Nelly<span className="text-gold">Shop</span>
+            Nell<span className="text-gold">ora</span>
           </p>
           <p className="mt-3 max-w-sm text-sm leading-6 text-stone/80">{site.tagline}</p>
           <div className="mt-8 max-w-md">
@@ -107,7 +107,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-stone/60 sm:flex-row">
-          <p>© <CopyrightYear /> NellyShop. All rights reserved.</p>
+          <p>© <CopyrightYear /> Nellora. All rights reserved.</p>
           <p>Prices in Ghana cedis (GH₵) · Secure payments by Paystack</p>
         </div>
       </div>

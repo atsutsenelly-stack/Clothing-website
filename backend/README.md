@@ -1,4 +1,4 @@
-# NellyShop API (FastAPI)
+# Nellora API (FastAPI)
 
 ## Requirements
 * Python 3.12+ (tested on 3.15)
@@ -15,7 +15,7 @@ pip install -r requirements-dev.txt
 
 Copy-Item .env.example .env      # then edit .env — never commit it
 alembic upgrade head              # create / update the database schema
-python scripts/seed_catalog.py    # import the 84 NellyShop products + images
+python scripts/seed_catalog.py    # import the 84 Nellora products + images
 python scripts/create_admin.py you@example.com   # prompts for a password
 uvicorn app.main:app --reload --port 8000
 ```
@@ -35,7 +35,7 @@ Product photos are converted from `../assets` into `media/products/<sku>.webp` (
 
 ```powershell
 pytest -q                                   # SQLite, fast
-$env:TEST_DATABASE_URL="postgresql+psycopg://user:pass@localhost:5432/nellyshop_test"; pytest -q
+$env:TEST_DATABASE_URL="postgresql+psycopg://user:pass@localhost:5432/nellora_test"; pytest -q
 ruff check app scripts
 pip-audit -r requirements.txt               # known-vulnerability check
 ```

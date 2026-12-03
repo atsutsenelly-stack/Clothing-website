@@ -15,13 +15,13 @@ from app.core.middleware import (
     SecurityHeadersMiddleware,
 )
 
-log = logging.getLogger("nellyshop")
+log = logging.getLogger("nellora")
 
 
 def create_app() -> FastAPI:
     s = get_settings()
     app = FastAPI(
-        title="NellyShop API",
+        title="Nellora API",
         version="1.0.0",
         docs_url="/api/docs" if s.docs_enabled else None,
         redoc_url=None,

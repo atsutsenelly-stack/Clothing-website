@@ -88,7 +88,7 @@ def set_order_status(number: str, data: StatusChangeIn, request: Request, db: DB
     """Move an order along processing → shipped → delivered, or cancel/refund it.
     Note: 'refunded' records the refund here; the money itself is returned from the Paystack dashboard."""
     order = db.scalar(select(Order).options(selectinload(Order.items), selectinload(Order.history))
-                      .where(Order.number == number).with_for_update())
+                      .where(Order.number == number).with_for_update(of=Order))
     if order is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Order not found.")
     try:

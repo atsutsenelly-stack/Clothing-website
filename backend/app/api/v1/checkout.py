@@ -38,7 +38,7 @@ from app.services.orders import (
 )
 from app.services.pricing import price_items
 
-log = logging.getLogger("nellyshop.checkout")
+log = logging.getLogger("nellora.checkout")
 router = APIRouter(tags=["checkout"])
 REFERENCE_RE = re.compile(r"^[A-Za-z0-9._-]{6,100}$")
 
@@ -152,7 +152,7 @@ def verify_and_apply(db, payment: Payment, source: str) -> str:
         return "pending"
     if result.status == "success":
         try:
-            order = finalize_successful_payment(db, payment, result, source)
+            order, newly_paid = finalize_successful_payment(db, payment, result, source)
         except PaymentMismatch as e:
             payment.status = "failed"
             payment.gateway_response = f"Verification mismatch: {e}"[:255]
@@ -161,8 +161,9 @@ def verify_and_apply(db, payment: Payment, source: str) -> str:
             log.error("Payment %s failed verification: %s", payment.reference, e)
             return "failed"
         db.commit()
-        user = db.get(User, order.user_id)
-        send_payment_confirmation(order, user.first_name if user else "")
+        if newly_paid:
+            user = db.get(User, order.user_id)
+            send_payment_confirmation(order, user.first_name if user else "")
         return "success"
     if result.status in {"failed", "abandoned", "reversed"}:
         record_failed_payment(db, payment, result)

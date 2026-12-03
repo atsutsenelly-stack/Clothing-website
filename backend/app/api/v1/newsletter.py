@@ -22,7 +22,7 @@ class UnsubscribeIn(BaseModel):
     token: str = Field(min_length=10, max_length=200)
 
 
-SUBSCRIBED = "Thank you! You're on the NellyShop list."
+SUBSCRIBED = "Thank you! You're on the Nellora list."
 
 
 @router.post("/subscribe", response_model=MessageOut, dependencies=[Depends(rate_limit("newsletter", 5, 3600))])
@@ -41,8 +41,8 @@ def subscribe(data: SubscribeIn, db: DB):
     url = f"{get_settings().frontend_url}/newsletter/unsubscribe?token={token}"
     mail.send_email(
         email,
-        "Welcome to the NellyShop newsletter",
-        f"Thanks for subscribing to NellyShop news and offers.\n\nUnsubscribe at any time: {url}\n\n— NellyShop",
+        "Welcome to the Nellora newsletter",
+        f"Thanks for subscribing to Nellora news and offers.\n\nUnsubscribe at any time: {url}\n\n— Nellora",
     )
     return MessageOut(message=SUBSCRIBED)
 

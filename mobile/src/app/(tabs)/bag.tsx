@@ -26,7 +26,7 @@ export default function Bag() {
   if (!user) {
     return (
       <View style={ui.screen}>
-        <Empty title="Your bag" message="Sign in to add items and check out. Your bag is shared with the NellyShop website."
+        <Empty title="Your bag" message="Sign in to add items and check out. Your bag is shared with the Nellora website."
           action={<View style={{ alignSelf: "stretch", gap: 8 }}><Button title="Sign in" onPress={() => router.push("/login")} /><Button title="Create account" variant="outline" onPress={() => router.push("/register")} /></View>} />
       </View>
     );

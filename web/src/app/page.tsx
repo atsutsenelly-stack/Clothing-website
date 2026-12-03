@@ -6,7 +6,7 @@ import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { ProductRow, PromotionBanners, RowSkeleton, Testimonials } from "@/components/home/Sections";
 import { departments } from "@/lib/site";
 
-// Values carried over from the original NellyShop "What We Offer" section.
+// Values carried over from the original Nellora "What We Offer" section.
 const values = [
   { icon: Shirt, title: "Trendy fashion", text: "Stylish outfits for women, men and kids, selected to match the latest trends." },
   { icon: Wallet, title: "Affordable prices", text: "Quality clothing at prices that fit every budget." },
@@ -21,7 +21,7 @@ export default function HomePage() {
       <section className="overflow-hidden bg-sand">
         <div className="container-page grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
           <div className="animate-fade-up">
-            <p className="eyebrow mb-4">Welcome to NellyShop</p>
+            <p className="eyebrow mb-4">Welcome to Nellora</p>
             <h1 className="text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
               Fashion that fits
               <br />
@@ -47,7 +47,7 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-women.webp"
-              alt="Woman wearing a red NellyShop dress"
+              alt="Woman wearing a red Nellora dress"
               className="col-span-3 aspect-[4/5] w-full object-cover shadow-sm"
               fetchPriority="high"
             />
@@ -153,7 +153,7 @@ export default function HomePage() {
       <section className="container-page py-20 text-center">
         <p className="eyebrow mb-3">Stay in the loop</p>
         <h2 className="text-4xl font-semibold">New arrivals &amp; offers, first.</h2>
-        <p className="mx-auto mt-3 max-w-md text-ink-soft">Join the NellyShop newsletter. No spam; unsubscribe any time.</p>
+        <p className="mx-auto mt-3 max-w-md text-ink-soft">Join the Nellora newsletter. No spam; unsubscribe any time.</p>
         <div className="mx-auto mt-8 max-w-md text-left">
           <NewsletterForm />
         </div>

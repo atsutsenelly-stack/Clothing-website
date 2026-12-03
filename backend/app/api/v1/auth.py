@@ -63,7 +63,7 @@ def _create_user_token(db, user: User, purpose: str, ttl: timedelta) -> str:
 
 def _consume_user_token(db, raw: str, purpose: str) -> User:
     row = db.scalar(
-        select(UserToken).where(UserToken.token_hash == hash_token(raw), UserToken.purpose == purpose).with_for_update()
+        select(UserToken).where(UserToken.token_hash == hash_token(raw), UserToken.purpose == purpose).with_for_update(of=UserToken)
     )
     if row is None or row.used_at is not None or aware(row.expires_at) <= utcnow():
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "This link is invalid or has expired.")

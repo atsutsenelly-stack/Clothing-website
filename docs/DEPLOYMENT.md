@@ -1,4 +1,4 @@
-# Deploying NellyShop
+# Deploying Nellora
 
 The pieces are a Postgres database (Neon), the FastAPI backend, the Next.js website, and the
 Expo mobile app. Read [SECURITY.md](SECURITY.md) first, and see [ENVIRONMENT.md](ENVIRONMENT.md)

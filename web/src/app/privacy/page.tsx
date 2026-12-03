@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { StaticPage } from "@/components/content/StaticPage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "How NellyShop collects, uses and protects your personal information." };
+export const metadata: Metadata = { title: "Privacy policy", description: "How Nellora collects, uses and protects your personal information." };
 
 export default function PrivacyPage() {
   return (

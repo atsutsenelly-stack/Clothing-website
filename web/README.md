@@ -1,4 +1,4 @@
-# NellyShop storefront (Next.js 16)
+# Nellora storefront (Next.js 16)
 
 ```powershell
 cd web

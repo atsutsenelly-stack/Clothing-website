@@ -13,7 +13,7 @@ import { isValidReference } from "@/lib/validation";
 const MAX_POLLS = 8;
 
 /**
- * Reached after Paystack (or via nellyshop://payment?reference=… from the website).
+ * Reached after Paystack (or via nellora://payment?reference=… from the website).
  * Coming back here proves nothing: the server verifies the transaction with Paystack itself.
  */
 export default function Payment() {

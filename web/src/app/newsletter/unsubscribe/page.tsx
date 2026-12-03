@@ -16,7 +16,7 @@ function Unsubscribe() {
         <p className="mt-4 text-ink-soft" role="status">You have been unsubscribed. Sorry to see you go!</p>
       ) : token ? (
         <>
-          <p className="mt-4 text-ink-soft">Stop receiving NellyShop news and offers by email?</p>
+          <p className="mt-4 text-ink-soft">Stop receiving Nellora news and offers by email?</p>
           <button
             type="button"
             className="btn-primary mx-auto mt-6"

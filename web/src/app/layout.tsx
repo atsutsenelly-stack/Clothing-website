@@ -19,10 +19,10 @@ const sans = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swa
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "NellyShop — Fashion for Women, Men & Kids in Ghana", template: "%s | NellyShop" },
+  title: { default: "Nellora — Fashion for Women, Men & Kids in Ghana", template: "%s | Nellora" },
   description: site.description,
-  applicationName: "NellyShop",
-  openGraph: { siteName: "NellyShop", type: "website", locale: "en_GH" },
+  applicationName: "Nellora",
+  openGraph: { siteName: "Nellora", type: "website", locale: "en_GH" },
 };
 
 export const viewport: Viewport = {

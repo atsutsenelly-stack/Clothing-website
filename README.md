@@ -1,4 +1,4 @@
-# NellyShop
+# Nellora
 
 An online fashion store for women, men and kids in Ghana, with prices in Ghana cedis (GH₵) and
 payment through Paystack.

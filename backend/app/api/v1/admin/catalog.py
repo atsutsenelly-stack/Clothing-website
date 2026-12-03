@@ -203,7 +203,7 @@ def add_variant(product_id: int, data: VariantCreate, request: Request, db: DB, 
 
 @router.patch("/variants/{variant_id}", response_model=VariantAdminOut)
 def update_variant(variant_id: int, data: VariantUpdate, request: Request, db: DB, admin: AdminUser):
-    v = db.scalar(select(ProductVariant).where(ProductVariant.id == variant_id).with_for_update())
+    v = db.scalar(select(ProductVariant).where(ProductVariant.id == variant_id).with_for_update(of=ProductVariant))
     if v is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Variant not found.")
     diff = changed(v, data.model_dump(exclude_unset=True))

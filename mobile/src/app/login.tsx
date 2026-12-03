@@ -42,7 +42,7 @@ export default function Login() {
           <Text style={{ color: colors.ink, textDecorationLine: "underline", textAlign: "center" }}>Forgot your password?</Text>
         </Pressable>
         <Text style={[ui.muted, { textAlign: "center" }]}>
-          New to NellyShop? <Link href="/register" replace style={{ color: colors.ink, fontWeight: "600" }}>Create an account</Link>
+          New to Nellora? <Link href="/register" replace style={{ color: colors.ink, fontWeight: "600" }}>Create an account</Link>
         </Text>
       </ScrollView>
     </KeyboardAvoidingView>

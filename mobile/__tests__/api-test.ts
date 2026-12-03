@@ -26,7 +26,7 @@ describe("mobile API client", () => {
     expect(url).toMatch(/\/api\/v1\/me$/);
     expect(init.headers["X-Client-Type"]).toBe("mobile");
     expect(init.headers.Authorization).toBe("Bearer acc-1");
-    expect(store["nellyshop.refresh"]).toBe("ref-1"); // refresh token lives in secure storage
+    expect(store["nellora.refresh"]).toBe("ref-1"); // refresh token lives in secure storage
   });
 
   it("rotates the refresh token once on 401 and retries", async () => {
@@ -38,14 +38,14 @@ describe("mobile API client", () => {
     await expect(api("/orders")).resolves.toEqual({ ok: true });
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({ refresh_token: "ref-1" });
     expect(fetchMock.mock.calls[2][1].headers.Authorization).toBe("Bearer new");
-    expect(store["nellyshop.refresh"]).toBe("ref-2");
+    expect(store["nellora.refresh"]).toBe("ref-2");
   });
 
   it("forgets a rejected refresh token", async () => {
     await saveTokens({ access_token: null, refresh_token: "stolen-or-reused" });
     fetchMock.mockResolvedValueOnce(json(401, { detail: "Session expired" }));
     expect(await restoreSession()).toBe(false);
-    expect(store["nellyshop.refresh"]).toBeUndefined();
+    expect(store["nellora.refresh"]).toBeUndefined();
   });
 
   it("turns API errors and network failures into readable messages", async () => {

@@ -30,7 +30,7 @@ export function PaymentResult() {
   const [polls, setPolls] = useState(0);
   // Payments started in the mobile app come back here (?app=1); hand over to the app, which verifies.
   const fromApp = params.get("app") === "1";
-  const appLink = `nellyshop://payment?reference=${encodeURIComponent(reference)}`;
+  const appLink = `nellora://payment?reference=${encodeURIComponent(reference)}`;
 
   useEffect(() => {
     if (fromApp && validRef) window.location.href = appLink;
@@ -62,7 +62,7 @@ export function PaymentResult() {
 
   if (fromApp && validRef) {
     return (
-      <Panel icon={<Clock className="size-14 text-gold" />} title="Return to the NellyShop app">
+      <Panel icon={<Clock className="size-14 text-gold" />} title="Return to the Nellora app">
         <p>We&apos;ll confirm your payment in the app.</p>
         <a href={appLink} className="btn-primary mt-8">Open the app</a>
       </Panel>
