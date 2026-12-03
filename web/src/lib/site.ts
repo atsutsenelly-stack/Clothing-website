@@ -5,8 +5,8 @@ export const site = {
   description:
     "Nellora brings stylish clothing, quality fabrics and beautiful African prints for women, men and kids at affordable prices. Shop online in Ghana.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  // From the legacy site (confirm): two different addresses appeared there. `||` so an empty setting falls back too.
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nellyshop@gmail.com",
+  // `||` so an empty setting falls back too.
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nellora124@gmail.com",
   phone: "+233 53 678 0351",
   phoneHref: "tel:+233536780351",
   whatsappHref: "https://wa.me/233536780351",

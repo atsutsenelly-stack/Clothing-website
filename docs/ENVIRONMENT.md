@@ -40,7 +40,7 @@ values, and **never commit the real file**: `.gitignore` excludes `.env*` except
 |---|---|---|
 | `API_URL` | yes | Where the FastAPI backend runs, as seen **from the Next.js server**. Never sent to browsers. |
 | `NEXT_PUBLIC_SITE_URL` | yes | Public website URL for SEO metadata, sitemap and links. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | no | Shown on the contact page and footer. **Still to be confirmed by the store owner.** |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | no | Shown on the contact page and footer. Defaults to `nellora124@gmail.com`. |
 | `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_FACEBOOK_URL`, `NEXT_PUBLIC_TIKTOK_URL` | no | Social links; hidden when empty. |
 
 `NEXT_PUBLIC_*` values are built into the browser bundle. Never put secrets in them.
