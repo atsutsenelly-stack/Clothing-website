@@ -28,13 +28,21 @@ export function PaymentResult() {
   const [status, setStatus] = useState<Status | null>(null);
   const [error, setError] = useState(validRef ? "" : "This payment link is not valid.");
   const [polls, setPolls] = useState(0);
+  // Payments started in the mobile app come back here (?app=1); hand over to the app, which verifies.
+  const fromApp = params.get("app") === "1";
+  const appLink = `nellyshop://payment?reference=${encodeURIComponent(reference)}`;
 
   useEffect(() => {
+    if (fromApp && validRef) window.location.href = appLink;
+  }, [fromApp, validRef, appLink]);
+
+  useEffect(() => {
+    if (fromApp) return;
     if (!loading && !user) router.replace(`/login?next=${encodeURIComponent(`/checkout/callback?reference=${reference}`)}`);
-  }, [loading, user, router, reference]);
+  }, [fromApp, loading, user, router, reference]);
 
   useEffect(() => {
-    if (!user || !validRef) return;
+    if (fromApp || !user || !validRef) return;
     let timer: number | undefined;
     let active = true;
     api<Status>(`/payments/verify/${encodeURIComponent(reference)}`)
@@ -50,8 +58,16 @@ export function PaymentResult() {
       window.clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reloadCart identity changes with the bag
-  }, [user, validRef, reference, polls]);
+  }, [fromApp, user, validRef, reference, polls]);
 
+  if (fromApp && validRef) {
+    return (
+      <Panel icon={<Clock className="size-14 text-gold" />} title="Return to the NellyShop app">
+        <p>We&apos;ll confirm your payment in the app.</p>
+        <a href={appLink} className="btn-primary mt-8">Open the app</a>
+      </Panel>
+    );
+  }
   if (error) {
     return (
       <Panel icon={<XCircle className="size-14 text-danger" />} title="We couldn't confirm this payment">
