@@ -5,10 +5,19 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 
-import { SIZE_OPTIONS, SORT_OPTIONS } from "@/lib/site";
+import { sizeOptionsFor, SORT_OPTIONS } from "@/lib/site";
 import type { Category } from "@/lib/types";
 
 /** Build the next URL from the current query, replacing/removing keys and resetting the page. */
+/** The department (women, men, kids) a category belongs to, or null when browsing everything. */
+export function departmentOf(categories: Category[], slug?: string): string | null {
+  if (!slug) return null;
+  for (const dept of categories) {
+    if (dept.slug === slug || dept.children.some((c) => c.slug === slug)) return dept.slug;
+  }
+  return null;
+}
+
 export function nextQuery(current: URLSearchParams, changes: Record<string, string | null>): string {
   const params = new URLSearchParams(current.toString());
   for (const [k, v] of Object.entries(changes)) {
@@ -132,15 +141,15 @@ function FilterPanel({ categories, activeSlug }: { categories: Category[]; activ
       <fieldset>
         <legend className="label">Size</legend>
         <div className="flex flex-wrap gap-2">
-          {SIZE_OPTIONS.map((s) => (
+          {sizeOptionsFor(departmentOf(categories, activeSlug)).map((s) => (
             <button
-              key={s}
+              key={s.code}
               type="button"
-              aria-pressed={size === s}
-              onClick={() => apply({ size: size === s ? null : s })}
-              className={`min-w-11 border px-3 py-2 text-sm ${size === s ? "border-ink bg-ink text-ivory" : "border-stone bg-white hover:border-ink"}`}
+              aria-pressed={size === s.code}
+              onClick={() => apply({ size: size === s.code ? null : s.code })}
+              className={`min-w-11 border px-3 py-2 text-sm ${size === s.code ? "border-ink bg-ink text-ivory" : "border-stone bg-white hover:border-ink"}`}
             >
-              {s}
+              {s.label}
             </button>
           ))}
         </div>

@@ -10,7 +10,7 @@ import { RecentlyViewed } from "@/components/product/RecentlyViewed";
 import { Reviews } from "@/components/product/Reviews";
 import { getProduct, getRelated } from "@/lib/api";
 import { formatCedis } from "@/lib/format";
-import { site } from "@/lib/site";
+import { deliverySummary, site } from "@/lib/site";
 
 export async function generateMetadata(props: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
@@ -116,7 +116,7 @@ async function ProductContent({ params }: { params: PageProps<"/product/[slug]">
               </Accordion>
               <Accordion title="Delivery">
                 <p>
-                  We deliver across Ghana. Delivery charges and estimated times are shown at checkout before you pay.{" "}
+                  We deliver across Ghana. {deliverySummary}{" "}
                   <Link href="/shipping" className="underline underline-offset-4">Shipping &amp; delivery policy</Link>
                 </p>
               </Accordion>

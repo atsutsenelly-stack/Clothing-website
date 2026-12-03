@@ -25,9 +25,61 @@ def test_seed_imports_all_84_legacy_products_faithfully(db, monkeypatch):
     gray = db.scalars(select(Product).where(Product.name == "Gray trousers").order_by(Product.sku)).all()
     assert [g.sku for g in gray] == ["men-016", "men-019"] and gray[0].slug != gray[1].slug
     assert db.scalar(select(func.count(ProductVariant.id))) == 84 * 5
+    # Owner corrections: kids' items use kids' sizes, and the "kids two piecw" typo is fixed.
+    kids = db.scalar(select(Product).where(Product.sku == "kids-017"))
+    assert kids.name == "Kids two piece" and kids.slug == "kids-two-piece-kids-017"
+    assert [v.size.label for v in sorted(kids.variants, key=lambda v: v.size.sort_order)] == [
+        "2–3Y", "4–5Y", "6–7Y", "8–9Y", "10–12Y"]
+    adult = db.scalar(select(Product).where(Product.sku == "men-016"))
+    assert {v.size.code for v in adult.variants} == {"S", "M", "L", "XL", "XXL"}
     # Running it again changes nothing (idempotent)
     assert seed_catalog.main() == 0
     assert db.scalar(select(func.count(Product.id))) == 84
+
+
+def test_owner_corrections_update_an_older_database(db, monkeypatch, capsys):
+    """A database seeded before the corrections: kids' items had adult sizes and the typo."""
+    sys.path.insert(0, str(BACKEND / "scripts"))
+    import apply_owner_corrections
+
+    from app.models.commerce import Order, OrderItem
+    from tests.conftest import make_user
+
+    girls = f.category(db, "kids-girls", "Girls", "kids")
+    typo = f.product(db, "kids-017", "kids two piecw", 50, sizes=("S", "M"), cat=girls)
+    other = f.product(db, "kids-001", "Kid Ankara", 45, sizes=("S", "M"), cat=girls)
+    adult = f.product(db, "men-016", "Gray trousers", 70, sizes=("S", "M"))
+    ordered = other.variants[0]
+    customer = make_user(db)
+    order = Order(number="NL261203-000001", user_id=customer.id, status="paid", payment_status="paid",
+                  subtotal_pesewas=4500, total_pesewas=4500, email=customer.email, ship_full_name="Ama Mensah",
+                  ship_phone="0240000000", ship_line1="1 Road", ship_city="Accra", ship_region="Greater Accra")
+    order.items.append(OrderItem(product_id=other.id, variant_id=ordered.id, product_name=other.name,
+                                 product_sku=other.sku, size_label="S", unit_price_pesewas=4500, quantity=1,
+                                 line_total_pesewas=4500))
+    db.add(order)
+    db.commit()
+
+    monkeypatch.setattr(sys, "argv", ["apply_owner_corrections.py"])  # dry run first
+    assert apply_owner_corrections.main() == 0
+    db.expire_all()
+    assert db.get(Product, typo.id).name == "kids two piecw"  # nothing changed
+
+    monkeypatch.setattr(sys, "argv", ["apply_owner_corrections.py", "--apply"])
+    assert apply_owner_corrections.main() == 0
+    db.expire_all()
+    typo, other, adult = (db.get(Product, p.id) for p in (typo, other, adult))
+    assert typo.name == "Kids two piece" and typo.slug == "kids-two-piece-kids-017"
+    assert sorted(v.size.code for v in typo.variants) == sorted(["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"])
+    # The size that was ordered is hidden, not deleted, so the order keeps its item.
+    assert db.get(ProductVariant, ordered.id).is_active is False
+    assert sorted(v.size.code for v in other.variants if v.is_active) == sorted(
+        ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"])
+    assert {v.size.code for v in adult.variants} == {"S", "M"}  # adults untouched
+
+    capsys.readouterr()
+    assert apply_owner_corrections.main() == 0  # second run: nothing left to do
+    assert "Nothing to change" in capsys.readouterr().out
 
 
 def test_list_filter_search_sort_paginate(client, db):

@@ -23,8 +23,8 @@ values, and **never commit the real file**: `.gitignore` excludes `.env*` except
 | `EMAIL_BACKEND` | yes | `console` | `console` prints emails to the log; `smtp` sends them; `memory` is for tests. |
 | `EMAIL_FROM` | for smtp | `Nellora <no-reply@example.com>` | Sender address. Must be allowed by your SMTP provider. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_STARTTLS` | for smtp | – / `587` / – / – / `true` | Mail provider settings. |
-| `DELIVERY_FEE_GHS` | no | `0` | Flat delivery fee in cedis. **To be confirmed by the store owner.** |
-| `FREE_DELIVERY_THRESHOLD_GHS` | no | `0` | Orders at or above this subtotal get free delivery; `0` turns the rule off. |
+| `DELIVERY_FEE_GHS` | no | `0` | Flat delivery fee in cedis. The store charges **25**. If you change it, also change `delivery` in `web/src/lib/site.ts`, which the policy pages quote. |
+| `FREE_DELIVERY_THRESHOLD_GHS` | no | `0` | Orders at or above this subtotal (after discounts) get free delivery; `0` turns the rule off. The store uses **500**. Keep `web/src/lib/site.ts` in step. |
 | `REQUIRE_VERIFIED_EMAIL_FOR_CHECKOUT` | no | `true` | Customers must verify their email before paying. |
 | `MEDIA_DIR` | no | `media` | Folder for product and banner images. It must persist across deploys. |
 | `MAX_REQUEST_BYTES` | no | `1000000` | Largest JSON body accepted. |

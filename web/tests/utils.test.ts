@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { passwordProblem, safeNext } from "@/components/auth/forms";
-import { nextQuery } from "@/components/shop/ShopFilters";
+import { departmentOf, nextQuery } from "@/components/shop/ShopFilters";
 import { sanitizeCart } from "@/context/store";
 import { cleanParams, formatCedis } from "@/lib/format";
+import { sizeOptionsFor } from "@/lib/site";
+import type { Category } from "@/lib/types";
 
 describe("formatCedis", () => {
   it("formats pesewas as Ghana cedis", () => {
@@ -59,5 +61,25 @@ describe("sanitizeCart (untrusted localStorage)", () => {
     ]);
     expect(lines.map((l) => [l.variant_id, l.quantity])).toEqual([[1, 20], [3, 1]]);
     expect(sanitizeCart("not an array")).toEqual([]);
+  });
+});
+
+describe("size filter choices", () => {
+  const cat = (slug: string, parent: string | null, children: Category[] = []): Category =>
+    ({ id: slug.length, slug, name: slug, parent_slug: parent, children });
+  const tree = [
+    cat("women", null, [cat("women-dresses", "women")]),
+    cat("kids", null, [cat("kids-girls", "kids"), cat("kids-boys", "kids")]),
+  ];
+  const codes = (slug?: string) => sizeOptionsFor(departmentOf(tree, slug)).map((s) => s.code);
+
+  it("shows kids' sizes in Kids and adult sizes elsewhere", () => {
+    expect(codes("kids-boys")).toEqual(["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"]);
+    expect(codes("kids")).toContain("10-12Y");
+    expect(codes("women-dresses")).toEqual(["XS", "S", "M", "L", "XL", "XXL"]);
+  });
+
+  it("shows every size when browsing the whole shop", () => {
+    expect(codes()).toHaveLength(11);
   });
 });

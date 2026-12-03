@@ -30,6 +30,9 @@ CATEGORY_MAP = {
     ("kids", "boys"): ("kids-boys", "Boys"),
 }
 LEGACY_SIZES = ["S", "M", "L", "XL", "XXL"]  # the sizes offered by the legacy site (script.js)
+# Corrections confirmed by the store owner (3 Dec 2026). Everything else is copied from the legacy site.
+KIDS_SIZES = ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-12Y"]  # kids' items were listed with adult sizes
+NAME_FIXES = {"kids-017": "Kids two piece"}  # legacy name: "kids two piecw"
 
 
 def parse_products_js() -> list[dict]:
@@ -87,13 +90,13 @@ def main() -> int:
             out.append(
                 {
                     "sku": prod["sku"],
-                    "name": prod["name"],
+                    "name": NAME_FIXES.get(prod["sku"], prod["name"]),
                     "department": page,
                     "category_slug": cat_slug,
                     "category_name": cat_name,
                     "price_ghs": prod["price_ghs"],
                     "image": card["image"],
-                    "sizes": LEGACY_SIZES,
+                    "sizes": KIDS_SIZES if page == "kids" else LEGACY_SIZES,
                 }
             )
 
@@ -105,7 +108,7 @@ def main() -> int:
     for p in out:
         shared.setdefault(p["image"], []).append(p["sku"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"source": "legacy Nellora site", "products": out}, indent=2, ensure_ascii=False) + "\n",
+    OUT.write_text(json.dumps({"source": "legacy NellyShop site", "products": out}, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
     print(f"Wrote {len(out)} products to {OUT}")
     for img, skus in shared.items():

@@ -33,7 +33,29 @@ export const SORT_OPTIONS = [
   { value: "name", label: "Name A–Z" },
 ] as const;
 
-export const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL"] as const;
+/**
+ * Delivery terms shown in the policy text. The amount actually charged comes from the backend
+ * (DELIVERY_FEE_GHS, FREE_DELIVERY_THRESHOLD_GHS in backend/.env): change both together.
+ */
+export const delivery = { feeGhs: 25, freeFromGhs: 500 };
+export const deliverySummary = `Delivery within Ghana is GH₵${delivery.feeGhs}, and free on orders of GH₵${delivery.freeFromGhs} or more.`;
+
+export type SizeOption = { code: string; label: string };
+export const ADULT_SIZES: SizeOption[] = ["XS", "S", "M", "L", "XL", "XXL"].map((s) => ({ code: s, label: s }));
+export const KIDS_SIZES: SizeOption[] = [
+  { code: "2-3Y", label: "2–3Y" },
+  { code: "4-5Y", label: "4–5Y" },
+  { code: "6-7Y", label: "6–7Y" },
+  { code: "8-9Y", label: "8–9Y" },
+  { code: "10-12Y", label: "10–12Y" },
+];
+
+/** Size filter choices: kids' sizes in Kids, adult sizes in Women/Men, both when browsing everything. */
+export function sizeOptionsFor(department: string | null): SizeOption[] {
+  if (department === "kids") return KIDS_SIZES;
+  if (department) return ADULT_SIZES;
+  return [...ADULT_SIZES, ...KIDS_SIZES];
+}
 export const FILTER_KEYS = ["q", "min_price", "max_price", "size", "sort", "page", "in_stock"] as const;
 
 /** Main navigation (mirrors the catalogue's departments and sub-categories). */

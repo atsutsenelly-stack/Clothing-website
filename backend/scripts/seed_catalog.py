@@ -35,6 +35,8 @@ SUBCATEGORY_ORDER = [
     "kids-girls", "kids-boys",
 ]
 SIZES = [("XS", "XS", 0), ("S", "S", 1), ("M", "M", 2), ("L", "L", 3), ("XL", "XL", 4), ("XXL", "XXL", 5)]
+KIDS_SIZES = [("2-3Y", "2–3Y", 10), ("4-5Y", "4–5Y", 11), ("6-7Y", "6–7Y", 12), ("8-9Y", "8–9Y", 13),
+              ("10-12Y", "10–12Y", 14)]  # code (used in SKUs), label shown to shoppers, order
 
 
 def slugify(text: str) -> str:
@@ -64,10 +66,10 @@ def main() -> int:
 
     with SessionLocal() as db:
         sizes = {}
-        for code, label, order in SIZES:
+        for code, label, order, group in [(*s, "adult") for s in SIZES] + [(*s, "kids") for s in KIDS_SIZES]:
             size = db.scalar(select(Size).where(Size.code == code))
             if size is None:
-                size = Size(code=code, label=label, sort_order=order, group="adult")
+                size = Size(code=code, label=label, sort_order=order, group=group)
                 db.add(size)
             sizes[code] = size
         db.flush()
