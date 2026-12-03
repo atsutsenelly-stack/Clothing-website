@@ -1,0 +1,478 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f4f4c8;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+h1{
+    font-size: 20px;
+    color: rgb(231, 86, 8);
+    font-weight: 900;
+}
+
+header {
+    width: 100%;
+    height: 4rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4rem;
+
+    padding: 1rem 2rem;
+    box-sizing: border-box;
+
+    background-color: white;
+    z-index: 1000;
+}
+
+.discount{
+    color: white;
+    font-size: 40px;
+}
+#discover{
+    font-size: 14px;
+}
+
+
+a{
+    text-decoration: none;
+    color: #cd5050;
+}
+
+li{
+    list-style-type: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+li :hover{
+    
+    color:  #f79494;
+}
+
+.nav-list{
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.cart{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.cart :hover{
+    color:  #f79494;
+}
+
+.hero{
+    height:80vh;
+    object-fit: cover;
+    background-size:contain ;
+    background-position:center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+
+    animation: heroSlider 9s infinite;
+}
+ 
+@keyframes heroSlider{
+    0%{
+        background-image: url("../assets/kids 10.jpg");
+    }
+
+    33%{
+        background-image: url("../assets/Elegant\ dress.jpg");
+    }
+
+    66%{
+        background-image: url("../assets/men\ 16.jpg");
+    }
+
+    100%{
+        background-image: url("../assets/boy.jpg");
+    }
+}
+
+.hero-content{
+    color: white;
+}
+.hero-content p{
+    font-size: 20px;
+    margin-bottom: 20px;
+  
+}
+.shop-btn{
+    background-color:#e75608b3;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.shop-btn:hover{
+    background-color:#e75608;
+}
+
+.discription{
+    padding-top: 20px;
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:20px;
+   
+   
+}
+.about{
+    object-fit: cover;
+    width: 100%;
+    height: 200px;
+}
+
+
+.products{
+    padding: 20px 0;
+}
+
+.product-grid{
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    border-radius: 2px solid black;
+    margin-left: 30px;
+}
+
+.product-card{
+    background-color: white;
+    margin-left:5px ;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.product-card:hover{
+    transform: translateY(7px);
+}
+
+img{
+    width: 100%;
+    height: 200px;
+    padding-bottom: 20px;
+    object-fit: cover;
+    
+}
+h3{
+    font-size: 14px;
+    padding-bottom: 10px;
+}
+h4{
+    padding-bottom: 10px;
+
+}
+
+.women{
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: 8px;
+    position: relative;
+}
+h2{
+    margin-left: 7px;
+}
+
+.drain{
+  display: flex;
+  justify-content: space-between;
+
+} 
+
+.btn{
+    background-color: white;
+    color: #f75d77;
+    border: 3px solid #f75d77;
+    padding: 10px 8px;
+    font-weight: 900;
+    margin-right: 9px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn:hover{
+    background-color: #f75d77;
+    color: white;
+}
+.main{
+    margin-top: 25px;
+    font-size: 18px;
+}
+.basic-tops{
+   background-color: antiquewhite;
+   width: 33%;
+   height:50vh;
+   background-size: cover;
+   background-image: url(../assets/green\ top.jpg) ;
+
+}
+.dress{
+    background-color: aqua;
+    width: 32%;
+    background-image: url(../assets/Elegant\ dress.jpg);
+    height:50vh;
+   background-size: cover;
+}
+.african-prints{
+
+   background-color: #f79494;
+   width: 33%;
+   background-image: url(../assets/african\ long.jpg);
+   height:50vh;
+   background-size: cover;
+}
+.topic{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin-top: 130px;
+    font-size: 25px;
+
+
+}
+
+
+
+.men{
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: 8px;
+    position: relative;
+}
+
+.main{
+    margin-top: 25px;
+    font-size: 18px;
+}
+.suit{
+   background-color: antiquewhite;
+   width: 33%;
+   height:50vh;
+   background-size: cover;
+   background-image: url(../assets/men\ 16.jpg) ;
+
+}
+.trousers{
+    background-color: aqua;
+    width: 32%;
+    background-image: url(../assets/men\ 1.jpg);
+    height:50vh;
+   background-size: cover;
+}
+._2piece{
+   background-color: #f79494;
+   width: 33%;
+   background-image: url(../assets/Casual\ 2\ piece.jpg);
+   height:50vh;
+   background-size: cover;
+}
+.topic{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin-top: 130px;
+    font-size: 25px;
+
+
+}
+
+
+
+
+.kids{
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: 8px;
+    position: relative;
+}
+
+.main{
+    margin-top: 25px;
+    font-size: 18px;
+}
+.girls{
+   background-color: antiquewhite;
+   width: 33%;
+   height:50vh;
+   background-size: cover;
+   background-image: url(../assets/yellow\ dress.jpg) ;
+
+}
+.boys{
+    background-color: aqua;
+    width: 32%;
+    background-image: url(../assets/boy.jpg);
+    height:50vh;
+   background-size: cover;
+}
+._kidd{
+   background-color: #f79494;
+   width: 33%;
+   background-image: url(../assets/kids\ 10.jpg);
+   height:50vh;
+   background-size: cover;
+}
+.topic{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    margin-top: 130px;
+    font-size: 25px;
+
+
+}
+
+
+.about-store{
+    padding: 60px 10%;
+    background: white;
+}
+
+.about-container{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-text{
+    flex: 1 1 400px;
+}
+
+.about-text h2{
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #e75608;
+}
+
+.about-text p{
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #444;
+    flex: 1 1 400px;
+}
+
+.about-image{
+    flex: 1 1 400px;
+}
+
+.about-image img{
+    width: 100%;
+    height:100%;
+    object-fit: cover;
+    border-radius: 10px;
+    max-height: 400px;
+}
+
+
+
+
+.services{
+    padding: 60px 10%;
+    background: #f7f4f4;
+    text-align: center;
+}
+
+.services h2{
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.service-container{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.service-card{
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.service-card h3{
+    margin-bottom: 10px;
+}
+
+
+
+.footer{
+    background: #111;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer h2{
+    color: #e75608;
+    margin-bottom: 10px;
+}
+
+.footer p{
+    margin: 5px 0;
+}
+
+.copy{
+    margin-top: 15px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+
+.discover-btn{
+    background-color: #e75608;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.discover-btn:hover{
+    background-color: #c94a05;
+}
+
+
+

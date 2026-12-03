@@ -1,0 +1,248 @@
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f4f4c8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Logo & headings */
+h1.logo {
+    font-size: 24px;
+    color: rgb(231, 86, 8);
+    font-weight: 900;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+/* Sticky Navbar */
+.navbar.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Navbar Links */
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: #cd5050;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-list li a:hover {
+    color: #f79494;
+}
+
+/* Cart links */
+.cart {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+}
+
+.cart a {
+    text-decoration: none;
+    color: #cd5050;
+    transition: color 0.3s ease;
+}
+
+.cart a:hover {
+    color: #f79494;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background-image: url(../assets/Fashion\ illustrations\ _\ AI\ designs🇬🇧….jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    background-color: rgb(13, 75, 13);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.shop-btn:hover {
+    background-color: rgb(112, 166, 112);
+}
+
+/* Section headings */
+h2 {
+    margin: 40px 20px 20px;
+    font-size: 24px;
+    color: rgb(231, 86, 8);
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 0 20px 40px;
+}
+
+/* Product Card */
+.product-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    padding: 10px;
+}
+
+.product-card h4 {
+    font-size: 15px;
+}
+
+.dollar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 10px;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    background-color: #f79494;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #bd4a4a;
+}
+
+
+
+
+.footer{
+    background: #111;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer h2{
+    color: #e75608;
+    margin-bottom: 10px;
+}
+
+.footer p{
+    margin: 5px 0;
+}
+
+.copy{
+    margin-top: 15px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Wishlist heart button */
+
+.product-card {
+    position: relative;
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.wishlist-btn.active {
+    color: #e53935;
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.1);
+}
+
+
+    

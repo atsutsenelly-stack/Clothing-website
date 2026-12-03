@@ -1,0 +1,130 @@
+"""Load data/catalog.json (the 84 legacy products) into the database.
+
+* Idempotent: products are matched by SKU (the legacy ID, e.g. "men-016"). Existing
+  products are NOT overwritten, so later edits made in the admin dashboard are safe.
+* Images from ../assets are converted to optimised WebP files under media/products/.
+* Stock: the legacy site had no stock data. Every size gets --stock units (default 10)
+  so the shop is usable; set real quantities in the admin dashboard.
+
+Usage:  python scripts/seed_catalog.py [--stock 10]
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from PIL import Image, ImageOps  # noqa: E402
+from sqlalchemy import select  # noqa: E402
+
+import app.models  # noqa: E402,F401
+from app.core.config import get_settings  # noqa: E402
+from app.db.session import SessionLocal  # noqa: E402
+from app.models.catalog import Category, Product, ProductImage, ProductVariant, Size  # noqa: E402
+
+BACKEND = Path(__file__).resolve().parents[1]
+ROOT = BACKEND.parent
+CATALOG = BACKEND / "data" / "catalog.json"
+
+DEPARTMENTS = [("women", "Women", 1), ("men", "Men", 2), ("kids", "Kids", 3)]
+SUBCATEGORY_ORDER = [
+    "women-basic-tops", "women-dresses", "women-african-prints",
+    "men-suits", "men-trousers", "men-two-piece",
+    "kids-girls", "kids-boys",
+]
+SIZES = [("XS", "XS", 0), ("S", "S", 1), ("M", "M", 2), ("L", "L", 3), ("XL", "XL", 4), ("XXL", "XXL", 5)]
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def convert_image(src: Path, dest_dir: Path, stem: str) -> str:
+    """Write <stem>.webp (max 1200px) and <stem>-thumb.webp (max 480px). Returns the main URL path."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        for suffix, max_px, quality in (("", 1200, 82), ("-thumb", 480, 78)):
+            copy = im.copy()
+            copy.thumbnail((max_px, max_px * 2))
+            copy.save(dest_dir / f"{stem}{suffix}.webp", "WEBP", quality=quality, method=6)
+    return f"/media/products/{stem}.webp"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stock", type=int, default=10, help="units per size for newly created products")
+    args = parser.parse_args()
+
+    data = json.loads(CATALOG.read_text(encoding="utf-8"))["products"]
+    media_dir = BACKEND / get_settings().media_dir / "products"
+    created = skipped = 0
+
+    with SessionLocal() as db:
+        sizes = {}
+        for code, label, order in SIZES:
+            size = db.scalar(select(Size).where(Size.code == code))
+            if size is None:
+                size = Size(code=code, label=label, sort_order=order, group="adult")
+                db.add(size)
+            sizes[code] = size
+        db.flush()
+
+        cats: dict[str, Category] = {}
+        for slug, name, order in DEPARTMENTS:
+            cat = db.scalar(select(Category).where(Category.slug == slug))
+            if cat is None:
+                cat = Category(slug=slug, name=name, sort_order=order)
+                db.add(cat)
+            cats[slug] = cat
+        db.flush()
+        for p in data:
+            slug = p["category_slug"]
+            if slug in cats:
+                continue
+            cat = db.scalar(select(Category).where(Category.slug == slug))
+            if cat is None:
+                cat = Category(
+                    slug=slug,
+                    name=p["category_name"],
+                    parent_id=cats[p["department"]].id,
+                    sort_order=SUBCATEGORY_ORDER.index(slug),
+                )
+                db.add(cat)
+                db.flush()
+            cats[slug] = cat
+
+        for p in data:
+            if db.scalar(select(Product.id).where(Product.sku == p["sku"])):
+                skipped += 1
+                continue
+            src = ROOT / p["image"]
+            url = convert_image(src, media_dir, p["sku"])
+            product = Product(
+                sku=p["sku"],
+                slug=f"{slugify(p['name'])}-{p['sku']}",
+                name=p["name"],
+                description="",
+                category_id=cats[p["category_slug"]].id,
+                price_pesewas=round(p["price_ghs"] * 100),
+                status="active",
+            )
+            product.images.append(ProductImage(url=url, alt=p["name"], sort_order=0))
+            for code in p["sizes"]:
+                product.variants.append(
+                    ProductVariant(size_id=sizes[code].id, sku=f"{p['sku']}-{code}", stock=args.stock)
+                )
+            db.add(product)
+            created += 1
+        db.commit()
+
+    print(f"Catalogue seeded: {created} created, {skipped} already present.")
+    if created:
+        print(f"NOTE: stock was set to {args.stock} per size — update real quantities in the admin dashboard.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

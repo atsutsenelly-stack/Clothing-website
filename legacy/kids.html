@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids</title>
+    <link rel="stylesheet"href="kids.css">
+    <link rel="stylesheet" href="search-filter.css">
+</head>
+<body>
+     <header class="header">
+      <nav class="navbar">
+        <h1 class="logo">NellyShop</h1>
+        <ul class="nav-list">
+           <li><a href="Miniproject.html">Home</a></li>
+           <li><a href="#girls">Girls</a></li>
+            <li><a href="#boys">Boys</a></li>
+        </ul>
+        <div  class="cart">
+          <a class="addCart" href="addCart.html">🛒Cart(<span id="count">0</span>)</a>
+          <a href="wishlist.html">
+    ♥ Wishlist (<span id="wishlist-count">0</span>)
+</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </nav>
+
+    </header>
+
+     <section class="hero">
+        <div class="hero-content">
+            <h1 class="discount"> 30% Discount On All Sales</h1>
+            <p id="discover">Discover amazing products at unbeatable prices.</p>
+            <a href="#three" class="shop-btn">Shop Now</a>
+        </div>
+    </section>
+    <section class="shop-tools">
+
+    <div class="shop-tools-heading">
+        <h2>Find Your Style</h2>
+        <p>Search for an item or narrow down the products below.</p>
+    </div>
+
+    <div class="shop-filter-controls">
+
+        <label class="filter-field search-field">
+            <span>Search products</span>
+            <input type="search" id="productSearch"
+                   placeholder="e.g. dress, suit, Ankara...">
+        </label>
+
+        <label class="filter-field">
+            <span>Category</span>
+            <select id="categoryFilter">
+                <option value="all">All categories</option>
+            </select>
+        </label>
+
+        <label class="filter-field">
+            <span>Minimum price (GH₵)</span>
+            <input type="number" id="minPrice"
+                   min="0" placeholder="0">
+        </label>
+
+        <label class="filter-field">
+            <span>Maximum price (GH₵)</span>
+            <input type="number" id="maxPrice"
+                   min="0" placeholder="No limit">
+        </label>
+
+        <button type="button" id="clearFilters">
+            Clear filters
+        </button>
+
+    </div>
+
+    <p class="filter-results" id="filterResults"></p>
+
+    <p class="no-products-message" id="noProductsMessage" hidden>
+        No products match your search. Try changing or clearing your filters.
+    </p>
+
+</section>
+
+<section id="three">
+     <section class="girls" id="girls">
+        <h2>Girls</h2>
+           <div class="product-grid">
+
+            <div class="product-card">
+                <img src="../assets/kids 2.jpg">
+                <h3 class="name">Kid Ankara</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/kids 9.jpg">
+                <h3 class="name">Elegant dress</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵50</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/kids 10.jpg">
+                <h3 class="name">Floral red</h3>
+            <div class="dollar">
+                <h4 class="price">GH₵45</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/Kids cute dress.jpg">
+                <h3 class="name">Blue dress</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+             </div>
+
+            <div class="product-card">
+                <img src="../assets/Vestida.jpg">
+                <h3 class="name">Baby Pink dress</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+             </div>
+
+            <div class="product-card">
+                <img src="../assets/2 set.jpg">
+                <h3 class="name">Three piece </h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+             </div>
+
+              <div class="product-card">
+                <img src="../assets/bow dress.jpg">
+                <h3 class="name">Bow dress</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/sleeveless.jpg">
+                <h3 class="name">Kids Jumpsuit</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵50</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/blue dress.jpg">
+                <h3 class="name">Cotton blue dress</h3>
+            <div class="dollar">
+                <h4 class="price">GH₵45</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/cute set.jpg">
+                <h3 class="name">Hot pink wear</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+             </div>
+
+            <div class="product-card">
+                <img src="../assets/Oblique.jpg">
+                <h3 class="name">Long blue dress</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+             </div>
+
+            <div class="product-card">
+                <img src="../assets/Pink.jpg">
+                <h3 class="name">Cute pink dress</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+             </div>
+    </section>
+ 
+  <section class="boys" id="boys">
+        <h2>Boys</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="../assets/kids 1.jpg">
+                <h3 class="name">Jeans wear</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/kids 6.jpg">
+                <h3 class="name">Kids kente pattern</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵50</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/kids 7.jpg">
+                <h3 class="name">Stripe wear</h3>
+            <div class="dollar">
+                <h4 class="price">GH₵45</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/kids 4.jpg">
+                <h3 class="name">Brown casual wear</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵30</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+                
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/Jonge.jpg">
+                <h3 class="name">kids two piecw </h3>
+                <div class="dollar">
+                <h4 class="price">GH₵50</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/kids 11.jpg">
+                <h3 class="name">Kids African Pattern</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵35</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/teen boy.jpg">
+                <h3 class="name">Loose wear</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/toddler boy.jpg">
+                <h3 class="name">Kids Jacket</h3>
+            <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/boy 1.jpg">
+                <h3 class="name">Boys 3 piece</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵55</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+                
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/boy.jpg">
+                <h3 class="name">Green two piece</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵20</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/1pc boy.jpg">
+                <h3 class="name">stripe jacket</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵40</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../assets/african boy.jpg">
+                <h3 class="name">Caftan</h3>
+                <div class="dollar">
+                <h4 class="price">GH₵44</h4>
+                <button  class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+       </section>
+
+</section>
+
+
+
+     
+
+    <footer class="footer" id="contact">
+
+    <div class="footer-content">
+        <h2>NellyShop</h2>
+
+        <p>
+            Your one-stop destination for fashionable clothing for
+            women, men and kids.
+        </p>
+
+        <p>Email: nellyshop@email.com</p>
+        <p>Phone: +233 53 678 0351</p>
+        <p>Location: Ghana</p>
+
+        <p class="copy">
+            © 2026 NellyShop. All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+    
+
+
+       <script src="script.js"></script>
+       <script src="search-filter.js"></script>
+       <script src="wishlist.js"></script>
+    </body>
+</html>

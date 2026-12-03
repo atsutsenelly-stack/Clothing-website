@@ -1,2 +1,9 @@
 .env
-node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+media/*
+!media/.gitkeep
+*.sqlite3
+*.db

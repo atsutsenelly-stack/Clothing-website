@@ -1,0 +1,1349 @@
+{
+  "source": "legacy NellyShop site",
+  "products": [
+    {
+      "sku": "women-001",
+      "name": "Crop top",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 40.0,
+      "image": "assets/crop top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-002",
+      "name": "Black blouse",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 50.0,
+      "image": "assets/black top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-003",
+      "name": "Pattern top",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 45.0,
+      "image": "assets/green top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-004",
+      "name": "Satin blouse",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 30.0,
+      "image": "assets/cream top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-005",
+      "name": "Corseted blouse",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 30.0,
+      "image": "assets/dames top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-006",
+      "name": "Stripe blouse",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 60.0,
+      "image": "assets/sripe top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-007",
+      "name": "Brown top",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 40.0,
+      "image": "assets/women brown.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-008",
+      "name": "Basic blouse",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 50.0,
+      "image": "assets/basic set tops.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-009",
+      "name": "Round Neck",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 45.0,
+      "image": "assets/ladies top.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-010",
+      "name": "Satin long Sleeve",
+      "department": "women",
+      "category_slug": "women-basic-tops",
+      "category_name": "Basic Tops",
+      "price_ghs": 30.0,
+      "image": "assets/Casual Office Lady Silk Blouses Autumn Long Sleeve Button Up Shirt Women Elegant Winter Tops  Office Lady Acetate Blouse.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-011",
+      "name": "Pattern dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 200.0,
+      "image": "assets/Women's plus size.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-012",
+      "name": "Elegant dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 250.0,
+      "image": "assets/Elegant dress.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-013",
+      "name": "Stripes dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 100.0,
+      "image": "assets/nice woman.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-014",
+      "name": "Long Brown dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 70.0,
+      "image": "assets/SHEIN.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-015",
+      "name": "Office wear",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 50.0,
+      "image": "assets/Office & Work  dress.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-016",
+      "name": "Beach Dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 35.0,
+      "image": "assets/tropical women.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-017",
+      "name": "Yellow floral dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 40.0,
+      "image": "assets/long floral.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-018",
+      "name": "Bluish",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 40.0,
+      "image": "assets/women 10.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-019",
+      "name": "Red floral dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 55.0,
+      "image": "assets/Elenzga Women .jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-020",
+      "name": "Floral dress",
+      "department": "women",
+      "category_slug": "women-dresses",
+      "category_name": "Dresses",
+      "price_ghs": 90.0,
+      "image": "assets/white long.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-021",
+      "name": "Ankara Jacket",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 100.0,
+      "image": "assets/african jacket.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-022",
+      "name": "Ankara One Shoulder",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 84.0,
+      "image": "assets/mini ankara.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-023",
+      "name": "Ankara Pattern",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 75.0,
+      "image": "assets/african long.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-024",
+      "name": "Ankara fit",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 80.0,
+      "image": "assets/spec ankara.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-025",
+      "name": "Ankara off shoulders",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 88.0,
+      "image": "assets/african skirt.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-026",
+      "name": "Floral Ankara",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 35.0,
+      "image": "assets/blue ankara.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-027",
+      "name": "Yellow Ankara",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 90.0,
+      "image": "assets/yellow ankara.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-028",
+      "name": "Red Ankara",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 75.0,
+      "image": "assets/red ankara.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-029",
+      "name": "Bob Ankara",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 85.0,
+      "image": "assets/purple ankara.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "women-030",
+      "name": "Palazzo",
+      "department": "women",
+      "category_slug": "women-african-prints",
+      "category_name": "African Prints",
+      "price_ghs": 60.0,
+      "image": "assets/african palazzo.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-001",
+      "name": "White Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 100.0,
+      "image": "assets/men-2.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-002",
+      "name": "Red Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 150.0,
+      "image": "assets/men 3.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-003",
+      "name": "Pink Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 110.0,
+      "image": "assets/men-4.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-004",
+      "name": "Yellow Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 130.0,
+      "image": "assets/men 6.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-005",
+      "name": "Brown Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 90.0,
+      "image": "assets/men 10.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-006",
+      "name": "Orange Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 100.0,
+      "image": "assets/men 28.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-007",
+      "name": "White Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 200.0,
+      "image": "assets/men 26.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-008",
+      "name": "Red Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 180.0,
+      "image": "assets/men 16.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-009",
+      "name": "Blue Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 140.0,
+      "image": "assets/men 18.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-010",
+      "name": "Violet Suit",
+      "department": "men",
+      "category_slug": "men-suits",
+      "category_name": "Suits",
+      "price_ghs": 130.0,
+      "image": "assets/men 22.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-011",
+      "name": "Baggy trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 80.0,
+      "image": "assets/men 1.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-012",
+      "name": "Loose joggers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 70.0,
+      "image": "assets/men 7.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-013",
+      "name": "Light Brown trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 60.0,
+      "image": "assets/men 11.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-014",
+      "name": "Blue trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 70.0,
+      "image": "assets/men 9.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-015",
+      "name": "Gray joggers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 60.0,
+      "image": "assets/men 14.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-016",
+      "name": "Gray trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 70.0,
+      "image": "assets/men-15.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-017",
+      "name": "Brown Trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 50.0,
+      "image": "assets/men 25.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-018",
+      "name": "Stripe joggers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 80.0,
+      "image": "assets/men 27.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-019",
+      "name": "Gray trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 70.0,
+      "image": "assets/men-15.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-020",
+      "name": "Loose trousers",
+      "department": "men",
+      "category_slug": "men-trousers",
+      "category_name": "Trousers",
+      "price_ghs": 80.0,
+      "image": "assets/men 17.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-021",
+      "name": "White two piece",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 90.0,
+      "image": "assets/2-delige.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-022",
+      "name": "Brown two piece",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 80.0,
+      "image": "assets/Casual 2 piece.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-023",
+      "name": "Gray two piece",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/coofandy.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-024",
+      "name": "Casual wear",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/Manfinity.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-025",
+      "name": "Spring Fall wear",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/Zipper jacket.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-026",
+      "name": "Dark Brown wear",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 60.0,
+      "image": "assets/brown wear.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-027",
+      "name": "Manfinity",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/white 2 piece.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-028",
+      "name": "Black Casual 2 piece",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/black two piece.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-029",
+      "name": "Gray two piece",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/Gray two piece.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "men-030",
+      "name": "Wine two piece",
+      "department": "men",
+      "category_slug": "men-two-piece",
+      "category_name": "Two-Piece Sets",
+      "price_ghs": 40.0,
+      "image": "assets/Red 2 piece.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-001",
+      "name": "Kid Ankara",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 40.0,
+      "image": "assets/kids 2.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-002",
+      "name": "Elegant dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 50.0,
+      "image": "assets/kids 9.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-003",
+      "name": "Floral red",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 45.0,
+      "image": "assets/kids 10.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-004",
+      "name": "Blue dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 30.0,
+      "image": "assets/Kids cute dress.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-005",
+      "name": "Baby Pink dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 30.0,
+      "image": "assets/Vestida.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-006",
+      "name": "Three piece",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 30.0,
+      "image": "assets/2 set.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-007",
+      "name": "Bow dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 40.0,
+      "image": "assets/bow dress.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-008",
+      "name": "Kids Jumpsuit",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 50.0,
+      "image": "assets/sleeveless.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-009",
+      "name": "Cotton blue dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 45.0,
+      "image": "assets/blue dress.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-010",
+      "name": "Hot pink wear",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 30.0,
+      "image": "assets/cute set.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-011",
+      "name": "Long blue dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 30.0,
+      "image": "assets/Oblique.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-012",
+      "name": "Cute pink dress",
+      "department": "kids",
+      "category_slug": "kids-girls",
+      "category_name": "Girls",
+      "price_ghs": 30.0,
+      "image": "assets/Pink.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-013",
+      "name": "Jeans wear",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 40.0,
+      "image": "assets/kids 1.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-014",
+      "name": "Kids kente pattern",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 50.0,
+      "image": "assets/kids 6.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-015",
+      "name": "Stripe wear",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 45.0,
+      "image": "assets/kids 7.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-016",
+      "name": "Brown casual wear",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 30.0,
+      "image": "assets/kids 4.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-017",
+      "name": "kids two piecw",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 50.0,
+      "image": "assets/Jonge.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-018",
+      "name": "Kids African Pattern",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 35.0,
+      "image": "assets/kids 11.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-019",
+      "name": "Loose wear",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 40.0,
+      "image": "assets/teen boy.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-020",
+      "name": "Kids Jacket",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 40.0,
+      "image": "assets/toddler boy.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-021",
+      "name": "Boys 3 piece",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 55.0,
+      "image": "assets/boy 1.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-022",
+      "name": "Green two piece",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 20.0,
+      "image": "assets/boy.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-023",
+      "name": "stripe jacket",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 40.0,
+      "image": "assets/1pc boy.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    },
+    {
+      "sku": "kids-024",
+      "name": "Caftan",
+      "department": "kids",
+      "category_slug": "kids-boys",
+      "category_name": "Boys",
+      "price_ghs": 44.0,
+      "image": "assets/african boy.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    }
+  ]
+}
