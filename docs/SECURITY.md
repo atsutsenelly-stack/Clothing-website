@@ -93,6 +93,7 @@ this list before going live and whenever the deployment changes.
 | Mobile app not tested on a device | It builds, type-checks and passes unit tests, but has not been run on a real phone or published. | Test on Android and iOS with Expo Go or a development build before release. |
 | Mobile dev dependencies have advisories | `npm audit` reports 20 moderate findings, all in `glob`/`minimatch` pulled in by Expo's build tooling (`@expo/fingerprint`). They are not shipped in the app. The only automatic fix (`--force`) downgrades Expo. | Update Expo when a patched release is out; do not force-fix. |
 | Customer data in the database | Names, emails, phone numbers and addresses are stored in plain text (passwords and tokens are hashed). | Keep database credentials secret, restrict Neon access, enable backups, and write a data-retention policy. |
+| Emails can be lost | Emails are sent in the background with 3 attempts over about 35 seconds. If the mail server is unreachable for longer, or the API restarts mid-send, the email is dropped and only logged. There is no persistent queue. Gmail also caps sending at about 500 emails a day. | Customers can press Resend for verification and reset emails. For real volume, move to a transactional email service (Brevo, Postmark, SES) and, later, a persistent queue. |
 | Email links are bearer tokens | Anyone who can read the inbox can reset the password. | Inherent to email-based reset; keep link lifetimes short (they are). |
 
 ## Reporting a problem

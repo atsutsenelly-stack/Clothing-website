@@ -2,6 +2,8 @@
 import logging
 import smtplib
 import ssl
+import threading
+import time
 from dataclasses import dataclass
 from email.message import EmailMessage
 from html import escape
@@ -36,16 +38,40 @@ def send_email(to: str, subject: str, text: str, html: str | None = None) -> Non
     msg.set_content(text)
     if html:
         msg.add_alternative(html, subtype="html")
-    try:
-        with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=15) as smtp:
-            if s.smtp_starttls:
-                smtp.starttls(context=ssl.create_default_context())
-            if s.smtp_username:
-                smtp.login(s.smtp_username, s.smtp_password)
-            smtp.send_message(msg)
-    except (OSError, smtplib.SMTPException):
-        # Never let an email failure break the request; it is logged for follow-up.
-        log.exception("Failed to send email to %s (%s)", to, subject)
+    # Send in the background so the customer's page doesn't wait on the mail server.
+    threading.Thread(target=_deliver, args=(msg,), name="send-email", daemon=True).start()
+
+
+RETRY_DELAYS = (5, 30)  # seconds to wait before the 2nd and 3rd attempts
+
+
+def _deliver(msg: EmailMessage) -> None:
+    """Hand the message to the SMTP server, retrying brief network failures.
+
+    Failures never reach the customer's request: they are logged for follow-up. A message that
+    still fails after three attempts is lost (there is no persistent queue); the customer can use
+    "Resend" for verification and reset emails.
+    """
+    s = get_settings()
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=30) as smtp:
+                if s.smtp_starttls:
+                    smtp.starttls(context=ssl.create_default_context())
+                if s.smtp_username:
+                    smtp.login(s.smtp_username, s.smtp_password)
+                smtp.send_message(msg)
+            return
+        except smtplib.SMTPAuthenticationError:
+            log.exception("Email login rejected; check SMTP_USERNAME / SMTP_PASSWORD. Not sent to %s (%s)",
+                          msg["To"], msg["Subject"])
+            return  # retrying a wrong password won't help
+        except (OSError, smtplib.SMTPException):
+            if attempt == len(RETRY_DELAYS):
+                log.exception("Failed to send email to %s (%s) after %d attempts", msg["To"], msg["Subject"], attempt + 1)
+                return
+            log.warning("Email to %s not sent (attempt %d); retrying", msg["To"], attempt + 1)
+            time.sleep(RETRY_DELAYS[attempt])
 
 
 def _wrap(title: str, body_lines: list[str], link: tuple[str, str] | None = None) -> tuple[str, str]:
