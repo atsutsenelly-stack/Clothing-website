@@ -3,11 +3,14 @@
 Adequate for a single API instance. When running several instances behind a load
 balancer, replace the storage with Redis (same interface) — see docs/SECURITY.md.
 """
+import ipaddress
 import threading
 import time
 from collections import defaultdict, deque
 
 from fastapi import HTTPException, Request, status
+
+from app.core.config import get_settings
 
 
 class SlidingWindowLimiter:
@@ -36,9 +39,25 @@ limiter = SlidingWindowLimiter()
 
 
 def client_ip(request: Request) -> str:
-    # Behind a reverse proxy, run uvicorn with --proxy-headers and a trusted --forwarded-allow-ips
-    # so request.client.host is the real client address. We never trust X-Forwarded-For directly.
-    return request.client.host if request.client else "unknown"
+    """The visitor's address, as reported by the trusted proxies in front of the API.
+
+    Each proxy appends the address it received the request from to X-Forwarded-For, so with N trusted
+    proxies the visitor is the N-th entry from the right. Entries further left were sent by the
+    visitor and can be anything, so they are never used. If the header is shorter than expected or
+    malformed, the socket peer is used instead.
+    """
+    peer = request.client.host if request.client else "unknown"
+    hops = get_settings().trusted_proxy_hops
+    if hops == 0:
+        return peer
+    chain = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",") if part.strip()]
+    if len(chain) < hops:
+        return peer
+    candidate = chain[-hops]
+    try:
+        return str(ipaddress.ip_address(candidate))
+    except ValueError:
+        return peer
 
 
 def enforce(key: str, limit: int, window_seconds: int) -> None:

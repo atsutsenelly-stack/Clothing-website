@@ -12,9 +12,9 @@ values, and **never commit the real file**: `.gitignore` excludes `.env*` except
 | `JWT_SECRET` | production | random per process in dev | 32+ random characters: `python -c "import secrets; print(secrets.token_urlsafe(64))"`. Changing it signs everyone out. |
 | `ACCESS_TOKEN_MINUTES` | no | `15` | Access-token lifetime. |
 | `REFRESH_TOKEN_DAYS` | no | `30` | How long a sign-in lasts without activity. |
-| `CORS_ORIGINS` | yes | `http://localhost:3000` | Comma-separated exact origins of the website. No wildcards. |
+| `CORS_ORIGINS` | no | `FRONTEND_URL` | Comma-separated exact origins of the website. No wildcards. |
 | `FRONTEND_URL` | yes | `http://localhost:3000` | Public website URL, used in emails and as the Paystack return address. |
-| `PUBLIC_API_URL` | yes | `http://localhost:8000` | Public base for image URLs. Set it to the website URL when images go through the Next.js `/media` rewrite. |
+| `PUBLIC_API_URL` | no | `FRONTEND_URL` | Public base for image URLs. The website forwards `/media`, so its own address works. |
 | `COOKIE_SECURE` | production | `false` | Must be `true` in production (HTTPS only). |
 | `COOKIE_DOMAIN` | no | empty | Leave empty unless the cookies must be shared across subdomains. |
 | `PAYSTACK_SECRET_KEY` | for payments | empty | Server only. `sk_test_…` while developing, `sk_live_…` only in production. |
@@ -31,6 +31,8 @@ values, and **never commit the real file**: `.gitignore` excludes `.env*` except
 | `MAX_UPLOAD_BYTES` | no | `5000000` | Largest image upload accepted. |
 | `ENABLE_DOCS` | no | on except in production | Serves `/api/docs`. |
 | `LOGIN_MAX_FAILURES`, `LOGIN_LOCKOUT_MINUTES` | no | `8`, `15` | Account lockout after repeated failed sign-ins. |
+| `TRUSTED_PROXY_HOPS` | behind a proxy | `0` | How many trusted proxies add to `X-Forwarded-For` in front of the API; the visitor's address is that many entries from the right. `0` uses the direct connection. See DEPLOYMENT.md, section 0. |
+| `LOG_FORWARDED_FOR` | no | `false` | Temporary: records the raw `X-Forwarded-For` of sign-ins in the audit log, to work out `TRUSTED_PROXY_HOPS`. |
 | `ADMIN_EMAIL` | no | empty | Optional default for `scripts/create_admin.py`. |
 | `TEST_DATABASE_URL` | tests only | SQLite | Run the test suite against Postgres (use a disposable Neon branch, never production). |
 

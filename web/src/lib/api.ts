@@ -3,7 +3,8 @@ import "server-only";
 import type { Category, ProductDetail, ProductFilters, ProductPage, ProductCard, Promotion, Review } from "./types";
 
 /** Server-side base URL of the FastAPI backend (never exposed to the browser). */
-const API_URL = (process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+const RAW_API_URL = (process.env.API_URL || "http://localhost:8000").trim().replace(/\/$/, "");
+const API_URL = /^https?:\/\//.test(RAW_API_URL) ? RAW_API_URL : `https://${RAW_API_URL}`;
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {

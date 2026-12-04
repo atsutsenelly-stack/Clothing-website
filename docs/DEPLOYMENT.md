@@ -10,6 +10,49 @@ Phone app ──HTTPS───────────────────�
 Paystack ──webhook (HTTPS)─────────────────────────────────▶ FastAPI
 ```
 
+## 0. Render free trial (current setup)
+
+`render.yaml` in the repository root describes both services on Render's free plan, in Frankfurt
+next to the Neon database. It deploys the `rebuild` branch and redeploys on every push to it.
+
+**Free-plan limits**
+
+| Limit | What it means here |
+|---|---|
+| Sleeping | Services sleep after 15 minutes idle. The first visitor after that waits about a minute. |
+| Email | Outgoing email ports are blocked. Emails only appear in the API's **Logs**, and checkout does not require a verified email. |
+| Photos | Product photos are rebuilt from `assets/` on every build. Photos uploaded in the admin are lost on the next deploy or restart. |
+| Hours | 750 free instance hours a month per workspace. |
+
+Before real customers, move the API to a paid plan (SMTP, a persistent disk, no sleeping), set
+`EMAIL_BACKEND=smtp` with the `SMTP_*` values, and remove `REQUIRE_VERIFIED_EMAIL_FOR_CHECKOUT=false`.
+
+**First deploy**
+
+1. In Render, choose **New → Blueprint**, connect the GitHub repository, and pick the `rebuild` branch.
+2. Render asks for the values marked `sync: false`:
+   * `DATABASE_URL`: the Neon **main** branch connection string.
+   * `FRONTEND_URL`: `https://nellora-shop.onrender.com`.
+   * `PAYSTACK_SECRET_KEY`: the test secret key.
+   * `API_URL`: `https://nellora-shop-api.onrender.com`.
+3. After the first deploy, open each service and check its address at the top. If Render added a
+   suffix, for example `nellora-shop-x1y2.onrender.com`, correct `FRONTEND_URL` (API) or `API_URL`
+   (website) under **Environment**, then redeploy the website. Its address is fixed at build time.
+4. In Paystack (test mode), set the webhook URL to `https://<website address>/api/v1/payments/paystack/webhook`.
+
+**Measuring `TRUSTED_PROXY_HOPS`.** The API reads the visitor's address from `X-Forwarded-For`,
+counting `TRUSTED_PROXY_HOPS` entries from the right. Entries further left are written by the
+visitor and are ignored.
+
+1. With `LOG_FORWARDED_FOR=true`, sign in on the live site.
+2. Admin → Audit log shows the raw header on that `user.login` entry.
+3. Find your own public IP in that list and count its position from the right; that number is
+   `TRUSTED_PROXY_HOPS`.
+4. Set it, set `LOG_FORWARDED_FOR=false`, and redeploy.
+
+Until then (`0`), everyone shares one address for rate limits. That is harmless for a small
+trial, but registration allows only 10 per hour per address.
+
 ## 1. Database (Neon)
 
 1. Create a Neon project and a database. Copy the **pooled** connection string.
@@ -31,13 +74,15 @@ pip install -r requirements.txt
 alembic upgrade head
 python scripts/seed_catalog.py          # first deploy only: imports the 84 products and photos
 python scripts/create_admin.py owner@yourdomain   # prompts for a password
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 \
-  --proxy-headers --forwarded-allow-ips="<your proxy's IP>"
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers
 ```
 
 * Put the API behind HTTPS (the host's TLS, or Caddy/nginx).
-* `--forwarded-allow-ips` must list only your proxy. `*` lets anyone fake their IP and dodge the rate limits.
-* With more than one instance, move the rate limiter to Redis first (see SECURITY.md).
+* Client addresses: start uvicorn with `--no-proxy-headers` and set `TRUSTED_PROXY_HOPS` to the
+  number of proxies in front of the API (see section 0). Never trust the leftmost
+  `X-Forwarded-For` entry: the visitor writes it.
+* Run one worker process: the rate limiter lives in memory. With more workers or instances, move
+  it to Redis first (see SECURITY.md).
 * Run `alembic upgrade head` on every deploy before starting the new version.
 
 ## 3. Website (Next.js)

@@ -7,6 +7,7 @@
   so the shop is usable; set real quantities in the admin dashboard.
 
 Usage:  python scripts/seed_catalog.py [--stock 10]
+        python scripts/seed_catalog.py --images-only   (photos only, no database)
 """
 import argparse
 import json
@@ -58,11 +59,21 @@ def convert_image(src: Path, dest_dir: Path, stem: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stock", type=int, default=10, help="units per size for newly created products")
+    parser.add_argument("--images-only", action="store_true",
+                        help="only (re)build the product photos in the media folder; don't touch the database")
     args = parser.parse_args()
 
     data = json.loads(CATALOG.read_text(encoding="utf-8"))["products"]
     media_dir = BACKEND / get_settings().media_dir / "products"
     created = skipped = 0
+
+    if args.images_only:
+        # Used by hosting builds: the database already holds the products, but a fresh server
+        # has no generated photos (media/ is not in Git).
+        for p in data:
+            convert_image(ROOT / p["image"], media_dir, p["sku"])
+        print(f"Built photos for {len(data)} products in {media_dir}")
+        return 0
 
     with SessionLocal() as db:
         sizes = {}

@@ -18,9 +18,10 @@ class Settings(BaseSettings):
     access_token_minutes: int = 15
     refresh_token_days: int = 30
 
-    cors_origins: str = "http://localhost:3000"
     frontend_url: str = "http://localhost:3000"
-    public_api_url: str = "http://localhost:8000"
+    # Both default to FRONTEND_URL: browsers only talk to the website, which forwards /api and /media.
+    cors_origins: str = ""
+    public_api_url: str = ""
     cookie_secure: bool = False
     cookie_domain: str | None = None
 
@@ -46,6 +47,12 @@ class Settings(BaseSettings):
     enable_docs: bool | None = None
 
     # Abuse protection
+    # How many trusted proxies append to X-Forwarded-For in front of the API (0 = use the socket peer,
+    # e.g. when uvicorn is reached directly). See client_ip() and docs/DEPLOYMENT.md.
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
+    # Temporary diagnostic: record the raw X-Forwarded-For of sign-ins in the audit log, to work out
+    # TRUSTED_PROXY_HOPS on a new host. Leave off otherwise.
+    log_forwarded_for: bool = False
     login_max_failures: int = 8
     login_lockout_minutes: int = 15
 
@@ -59,6 +66,13 @@ class Settings(BaseSettings):
                 v = "postgresql+psycopg://" + v[len(prefix):]
         return v.replace("&channel_binding=require", "").replace("?channel_binding=require&", "?")
 
+    @field_validator("frontend_url", "public_api_url", "cors_origins")
+    @classmethod
+    def _with_scheme(cls, v: str) -> str:
+        # Hosting platforms often hand over a bare host ("shop.onrender.com"): assume HTTPS.
+        parts = [p.strip().rstrip("/") for p in v.split(",") if p.strip()]
+        return ",".join(p if p.startswith(("http://", "https://")) else f"https://{p}" for p in parts)
+
     @field_validator("cookie_domain", mode="before")
     @classmethod
     def _empty_domain(cls, v):
@@ -66,6 +80,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _check_secrets(self):
+        self.cors_origins = self.cors_origins or self.frontend_url
+        self.public_api_url = self.public_api_url or self.frontend_url
         if self.environment == "production":
             if len(self.jwt_secret) < 32:
                 raise ValueError("JWT_SECRET must be at least 32 characters in production")

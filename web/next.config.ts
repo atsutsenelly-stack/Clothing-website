@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
-const API_URL = (process.env.API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+/** Accept "host", "host:port" or a full URL (hosting platforms often provide just the host). */
+function withScheme(value: string): string {
+  const v = value.trim().replace(/\/$/, "");
+  return /^https?:\/\//.test(v) ? v : `https://${v}`;
+}
+
+// Read at build time: the rewrites below are fixed when the site is built.
+const API_URL = withScheme(process.env.API_URL || "http://localhost:8000");
 const isDev = process.env.NODE_ENV !== "production";
 
 // Product images are served by the API (and later a CDN); allow that origin for <img>.
@@ -23,6 +30,11 @@ const csp = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  experimental: {
+    // Calls forwarded to the API (/api/v1, /media) wait up to 2 minutes, not the default 30 s: on a
+    // free host the API sleeps when idle and takes about a minute to wake.
+    proxyTimeout: 120_000,
+  },
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {
@@ -36,8 +48,8 @@ const nextConfig: NextConfig = {
   // Product photos are pre-optimised to WebP (full + thumbnail) by the backend seed/upload pipeline.
   images: { unoptimized: true },
   async rewrites() {
-    // Same-origin API: cookies stay first-party; the backend sees the client IP via X-Forwarded-For
-    // (run uvicorn with --proxy-headers --forwarded-allow-ips=<this server's IP>).
+    // Same-origin API: cookies stay first-party. The visitor's X-Forwarded-For is passed on, and the
+    // backend picks the visitor's address out of it with TRUSTED_PROXY_HOPS (see docs/DEPLOYMENT.md).
     // /media lets PUBLIC_API_URL be this site's own origin (single public domain) as well as the API's.
     return [
       { source: "/api/v1/:path*", destination: `${API_URL}/api/v1/:path*` },

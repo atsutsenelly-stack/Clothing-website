@@ -166,7 +166,8 @@ def login(data: LoginIn, request: Request, response: Response, db: DB):
     user.locked_until = None
     user.last_login_at = utcnow()
     access, refresh = issue_session(db, user, request)
-    audit(db, "user.login", actor_id=user.id, entity_type="user", entity_id=user.id, request=request)
+    audit(db, "user.login", actor_id=user.id, entity_type="user", entity_id=user.id, request=request,
+          changes={"forwarded_for": request.headers.get("x-forwarded-for", "")[:200]} if s.log_forwarded_for else None)
     db.commit()
     return _auth_response(request, response, user, access, refresh)
 

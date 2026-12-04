@@ -4,7 +4,8 @@ export const site = {
   tagline: "Fashion for women, men and kids — made to be worn with confidence.",
   description:
     "Nellora brings stylish clothing, quality fabrics and beautiful African prints for women, men and kids at affordable prices. Shop online in Ghana.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  // RENDER_EXTERNAL_URL is set by Render for each service; an explicit NEXT_PUBLIC_SITE_URL wins.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000").replace(/\/$/, ""),
   // `||` so an empty setting falls back too.
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nellora124@gmail.com",
   phone: "+233 53 678 0351",

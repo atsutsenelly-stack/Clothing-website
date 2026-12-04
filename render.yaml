@@ -1,0 +1,72 @@
+# Render Blueprint: the Nellora website and API on Render's FREE plan (a trial setup).
+# See docs/DEPLOYMENT.md, "Render (free trial)". Secrets are never written here: values marked
+# `sync: false` are typed into the Render dashboard when the Blueprint is created.
+#
+# Free-plan limits this file works around:
+# - Services sleep after 15 minutes idle and take about a minute to wake.
+# - Outgoing email ports are blocked, so emails are only written to the API's log
+#   (EMAIL_BACKEND=console) and checkout does not require a verified email.
+# - The disk is wiped on every deploy/restart: product photos are rebuilt from assets/ at each
+#   build, but photos uploaded in the admin dashboard are lost.
+# - Services can't reach each other privately: the website calls the API's public address.
+
+services:
+  - type: web
+    name: nellora-shop-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: rebuild
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt -c constraints.txt && python scripts/seed_catalog.py --images-only
+    # --no-proxy-headers: Render presets FORWARDED_ALLOW_IPS=*, which would make uvicorn trust any
+    # X-Forwarded-For. The app picks the visitor's address itself (TRUSTED_PROXY_HOPS).
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --no-proxy-headers
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL           # Neon main branch connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FRONTEND_URL           # the website's address, e.g. https://nellora-shop.onrender.com
+        sync: false
+      - key: PAYSTACK_SECRET_KEY    # sk_test_… while testing
+        sync: false
+      - key: EMAIL_BACKEND
+        value: console
+      - key: EMAIL_FROM
+        value: Nellora <nellora124@gmail.com>
+      - key: REQUIRE_VERIFIED_EMAIL_FOR_CHECKOUT
+        value: "false"              # trial only: no email can be sent on the free plan
+      - key: DELIVERY_FEE_GHS
+        value: "25"
+      - key: FREE_DELIVERY_THRESHOLD_GHS
+        value: "500"
+      - key: TRUSTED_PROXY_HOPS
+        value: "0"                  # set after measuring (docs/DEPLOYMENT.md)
+      - key: LOG_FORWARDED_FOR
+        value: "true"               # temporary, for that measurement
+
+  - type: web
+    name: nellora-shop
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: rebuild
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    startCommand: npx next start -p ${PORT:-10000}
+    healthCheckPath: /robots.txt
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: API_URL                # the API's address, e.g. https://nellora-shop-api.onrender.com
+        sync: false
