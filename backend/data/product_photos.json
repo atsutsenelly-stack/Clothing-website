@@ -6,12 +6,6 @@
       "name": "Gold necklace",
       "image": "assets/accessories/acc-001-gold-necklace.webp",
       "added": "2026-12-21"
-    },
-    {
-      "sku": "women-085",
-      "name": "Gold necklace (old code, removed once acc-001 is live)",
-      "image": "assets/accessories/acc-001-gold-necklace.webp",
-      "added": "2026-12-21"
     }
   ]
 }
