@@ -1,5 +1,7 @@
 """Load data/catalog.json (the 84 legacy products) into the database.
 
+* Also builds the photos listed in data/product_photos.json (products added in the admin dashboard,
+  whose uploads a temporary host disk would lose), as media/products/<sku>.webp.
 * Also creates the departments, sub-categories and sizes, including the empty Accessories
   section (Jewellery, Bags) and the "One size" option, when they are missing.
 
@@ -31,6 +33,7 @@ from app.models.catalog import Category, Product, ProductImage, ProductVariant, 
 BACKEND = Path(__file__).resolve().parents[1]
 ROOT = BACKEND.parent
 CATALOG = BACKEND / "data" / "catalog.json"
+KEPT_PHOTOS = BACKEND / "data" / "product_photos.json"  # photos of products added in the admin
 
 DEPARTMENTS = [("women", "Women", 1), ("men", "Men", 2), ("kids", "Kids", 3), ("accessories", "Accessories", 4)]
 SUBCATEGORY_ORDER = [
@@ -64,6 +67,16 @@ def convert_image(src: Path, dest_dir: Path, stem: str) -> str:
     return f"/media/products/{stem}.webp"
 
 
+def build_kept_photos(media_dir: Path) -> int:
+    """Rebuild the photos of admin-added products from assets/ (see data/product_photos.json)."""
+    if not KEPT_PHOTOS.exists():
+        return 0
+    photos = json.loads(KEPT_PHOTOS.read_text(encoding="utf-8"))["photos"]
+    for photo in photos:
+        convert_image(ROOT / photo["image"], media_dir, photo["sku"])
+    return len(photos)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stock", type=int, default=10, help="units per size for newly created products")
@@ -80,7 +93,8 @@ def main() -> int:
         # has no generated photos (media/ is not in Git).
         for p in data:
             convert_image(ROOT / p["image"], media_dir, p["sku"])
-        print(f"Built photos for {len(data)} products in {media_dir}")
+        kept = build_kept_photos(media_dir)
+        print(f"Built photos for {len(data)} catalogue products and {kept} admin-added products in {media_dir}")
         return 0
 
     with SessionLocal() as db:
@@ -141,6 +155,7 @@ def main() -> int:
             created += 1
         db.commit()
 
+    build_kept_photos(media_dir)
     print(f"Catalogue seeded: {created} created, {skipped} already present.")
     if created:
         print(f"NOTE: stock was set to {args.stock} per size — update real quantities in the admin dashboard.")

@@ -37,6 +37,18 @@ def test_seed_imports_all_84_legacy_products_faithfully(db, monkeypatch):
     assert db.scalar(select(func.count(Product.id))) == 84
 
 
+def test_kept_photos_of_admin_added_products_are_rebuilt(tmp_path):
+    """Render's free disk is wiped on restart: these photos are rebuilt from assets/ instead."""
+    sys.path.insert(0, str(BACKEND / "scripts"))
+    import seed_catalog
+
+    photos = json.loads((BACKEND / "data" / "product_photos.json").read_text(encoding="utf-8"))["photos"]
+    assert seed_catalog.build_kept_photos(tmp_path) == len(photos) > 0
+    for photo in photos:
+        assert (tmp_path / f"{photo['sku']}.webp").stat().st_size > 0
+        assert (tmp_path / f"{photo['sku']}-thumb.webp").exists()
+
+
 def test_owner_corrections_update_an_older_database(db, monkeypatch, capsys):
     """A database seeded before the corrections: kids' items had adult sizes and the typo."""
     sys.path.insert(0, str(BACKEND / "scripts"))
