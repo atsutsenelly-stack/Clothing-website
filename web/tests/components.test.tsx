@@ -71,6 +71,28 @@ describe("ProductPurchase", () => {
   });
 });
 
+describe("ProductPurchase, one-size items", () => {
+  const oneSize: ProductDetail = {
+    ...product, id: 900, sku: "test-900", slug: "test-necklace-test-900", name: "Test necklace",
+    category: { slug: "accessories-jewellery", name: "Jewellery" }, department: { slug: "accessories", name: "Accessories" },
+    variants: [{ variant_id: 9001, size: "ONE", size_label: "One size", colour: null, available: true, low_stock: false }],
+  };
+
+  it("shows no size buttons and adds straight to the bag", async () => {
+    render(
+      <StoreProvider>
+        <ProductPurchase product={oneSize} />
+        <CartProbe />
+      </StoreProvider>,
+    );
+    const user = userEvent.setup();
+    expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
+    expect(screen.getByText("One size")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add to bag" }));
+    expect(await screen.findByText("1|7000|9001x1")).toBeInTheDocument();
+  });
+});
+
 describe("isPaystackUrl", () => {
   it("only allows Paystack's hosted checkout over HTTPS", async () => {
     const { isPaystackUrl } = await import("@/components/checkout/CheckoutForm");

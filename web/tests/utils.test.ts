@@ -82,4 +82,9 @@ describe("size filter choices", () => {
   it("shows every size when browsing the whole shop", () => {
     expect(codes()).toHaveLength(11);
   });
+
+  it("shows no size filter in Accessories (one-size items)", () => {
+    const withAccessories = [...tree, cat("accessories", null, [cat("accessories-bags", "accessories")])];
+    expect(sizeOptionsFor(departmentOf(withAccessories, "accessories-bags"))).toEqual([]);
+  });
 });

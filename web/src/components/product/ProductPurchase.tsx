@@ -10,7 +10,9 @@ import type { ProductDetail } from "@/lib/types";
 
 export function ProductPurchase({ product }: { product: ProductDetail }) {
   const { addToCart, toggleWishlist, isWishlisted, addRecent } = useStore();
-  const [variantId, setVariantId] = useState<number | null>(null);
+  // Jewellery, bags and the like come in "One size": nothing to choose, so it is pre-selected.
+  const oneSize = product.variants.length === 1 && product.variants[0].size === "ONE";
+  const [variantId, setVariantId] = useState<number | null>(oneSize ? product.variants[0].variant_id : null);
   const [qty, setQty] = useState(1);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
@@ -76,6 +78,13 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
 
   return (
     <div className="mt-8 space-y-6">
+      {oneSize ? (
+        <div>
+          <p className="text-sm font-semibold">One size</p>
+          {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+          {selected?.low_stock && <p className="mt-2 text-sm font-medium text-terracotta">Only a few left.</p>}
+        </div>
+      ) : (
       <fieldset>
         <div className="mb-3 flex items-center justify-between">
           <legend className="text-sm font-semibold">
@@ -112,6 +121,7 @@ export function ProductPurchase({ product }: { product: ProductDetail }) {
         )}
         {selected?.low_stock && <p className="mt-2 text-sm font-medium text-terracotta">Only a few left in this size.</p>}
       </fieldset>
+      )}
 
       <div className="flex flex-wrap items-stretch gap-3">
         <div className="flex items-center border border-stone bg-white" aria-label="Quantity">

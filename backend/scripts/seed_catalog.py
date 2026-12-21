@@ -1,5 +1,8 @@
 """Load data/catalog.json (the 84 legacy products) into the database.
 
+* Also creates the departments, sub-categories and sizes, including the empty Accessories
+  section (Jewellery, Bags) and the "One size" option, when they are missing.
+
 * Idempotent: products are matched by SKU (the legacy ID, e.g. "men-016"). Existing
   products are NOT overwritten, so later edits made in the admin dashboard are safe.
 * Images from ../assets are converted to optimised WebP files under media/products/.
@@ -29,15 +32,20 @@ BACKEND = Path(__file__).resolve().parents[1]
 ROOT = BACKEND.parent
 CATALOG = BACKEND / "data" / "catalog.json"
 
-DEPARTMENTS = [("women", "Women", 1), ("men", "Men", 2), ("kids", "Kids", 3)]
+DEPARTMENTS = [("women", "Women", 1), ("men", "Men", 2), ("kids", "Kids", 3), ("accessories", "Accessories", 4)]
 SUBCATEGORY_ORDER = [
     "women-basic-tops", "women-dresses", "women-african-prints",
     "men-suits", "men-trousers", "men-two-piece",
     "kids-girls", "kids-boys",
+    "accessories-jewellery", "accessories-bags",
 ]
+# Sections the owner asked for (21 Dec 2026) that have no products yet; products are added in the
+# admin dashboard. slug, name, department.
+EXTRA_SUBCATEGORIES = [("accessories-jewellery", "Jewellery", "accessories"), ("accessories-bags", "Bags", "accessories")]
 SIZES = [("XS", "XS", 0), ("S", "S", 1), ("M", "M", 2), ("L", "L", 3), ("XL", "XL", 4), ("XXL", "XXL", 5)]
 KIDS_SIZES = [("2-3Y", "2–3Y", 10), ("4-5Y", "4–5Y", 11), ("6-7Y", "6–7Y", 12), ("8-9Y", "8–9Y", 13),
               ("10-12Y", "10–12Y", 14)]  # code (used in SKUs), label shown to shoppers, order
+ONE_SIZE = ("ONE", "One size", 20)  # for jewellery, bags and other items without sizes
 
 
 def slugify(text: str) -> str:
@@ -77,7 +85,7 @@ def main() -> int:
 
     with SessionLocal() as db:
         sizes = {}
-        for code, label, order, group in [(*s, "adult") for s in SIZES] + [(*s, "kids") for s in KIDS_SIZES]:
+        for code, label, order, group in [(*s, "adult") for s in SIZES] + [(*s, "kids") for s in KIDS_SIZES] + [(*ONE_SIZE, "onesize")]:
             size = db.scalar(select(Size).where(Size.code == code))
             if size is None:
                 size = Size(code=code, label=label, sort_order=order, group=group)
@@ -93,16 +101,16 @@ def main() -> int:
                 db.add(cat)
             cats[slug] = cat
         db.flush()
-        for p in data:
-            slug = p["category_slug"]
+        subcategories = [(p["category_slug"], p["category_name"], p["department"]) for p in data] + EXTRA_SUBCATEGORIES
+        for slug, name, department in subcategories:
             if slug in cats:
                 continue
             cat = db.scalar(select(Category).where(Category.slug == slug))
             if cat is None:
                 cat = Category(
                     slug=slug,
-                    name=p["category_name"],
-                    parent_id=cats[p["department"]].id,
+                    name=name,
+                    parent_id=cats[department].id,
                     sort_order=SUBCATEGORY_ORDER.index(slug),
                 )
                 db.add(cat)

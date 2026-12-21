@@ -34,11 +34,16 @@ def categories(db: DB):
     by_parent: dict[int | None, list[Category]] = {}
     for c in rows:
         by_parent.setdefault(c.parent_id, []).append(c)
+    counts = dict(db.execute(
+        select(Product.category_id, func.count(Product.id)).where(Product.status == "active").group_by(Product.category_id)
+    ).all())
 
     def build(c: Category, parent: Category | None) -> CategoryOut:
+        children = [build(ch, c) for ch in by_parent.get(c.id, [])]
         return CategoryOut(
             id=c.id, slug=c.slug, name=c.name, parent_slug=parent.slug if parent else None,
-            children=[build(ch, c) for ch in by_parent.get(c.id, [])],
+            product_count=counts.get(c.id, 0) + sum(ch.product_count for ch in children),
+            children=children,
         )
 
     return [build(c, None) for c in by_parent.get(None, [])]

@@ -4740,6 +4740,11 @@
             ],
             "title": "Parent Slug"
           },
+          "product_count": {
+            "type": "integer",
+            "title": "Product Count",
+            "default": 0
+          },
           "children": {
             "items": {
               "$ref": "#/components/schemas/CategoryOut"

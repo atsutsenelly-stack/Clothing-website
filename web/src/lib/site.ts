@@ -51,16 +51,28 @@ export const KIDS_SIZES: SizeOption[] = [
   { code: "10-12Y", label: "10–12Y" },
 ];
 
-/** Size filter choices: kids' sizes in Kids, adult sizes in Women/Men, both when browsing everything. */
+/** Departments whose products have no sizes (they use "One size"), so the size filter is hidden. */
+export const UNSIZED_DEPARTMENTS = ["accessories"];
+
+/** Size filter choices: kids' sizes in Kids, adult sizes in Women/Men, none in Accessories, all when browsing everything. */
 export function sizeOptionsFor(department: string | null): SizeOption[] {
   if (department === "kids") return KIDS_SIZES;
+  if (department && UNSIZED_DEPARTMENTS.includes(department)) return [];
   if (department) return ADULT_SIZES;
   return [...ADULT_SIZES, ...KIDS_SIZES];
 }
 export const FILTER_KEYS = ["q", "min_price", "max_price", "size", "sort", "page", "in_stock"] as const;
 
+export type NavLink = {
+  name: string;
+  href: string;
+  /** Shown only once the catalogue has active products there (a new, still-empty section). */
+  onlyWhenStocked?: string;
+};
+export type NavItem = NavLink & { children: NavLink[] };
+
 /** Main navigation (mirrors the catalogue's departments and sub-categories). */
-export const navigation = [
+export const navigation: NavItem[] = [
   {
     name: "Women",
     href: "/shop/women",
@@ -87,9 +99,18 @@ export const navigation = [
       { name: "Boys", href: "/shop/kids-boys" },
     ],
   },
+  {
+    name: "Accessories",
+    href: "/shop/accessories",
+    onlyWhenStocked: "accessories",
+    children: [
+      { name: "Jewellery", href: "/shop/accessories-jewellery", onlyWhenStocked: "accessories-jewellery" },
+      { name: "Bags", href: "/shop/accessories-bags", onlyWhenStocked: "accessories-bags" },
+    ],
+  },
   { name: "African Prints", href: "/shop/women-african-prints", children: [] },
   { name: "New In", href: "/shop?sort=newest", children: [] },
-] as const;
+];
 
 export const GHANA_REGIONS = [
   "Greater Accra", "Ashanti", "Central", "Eastern", "Western", "Western North", "Volta", "Oti",

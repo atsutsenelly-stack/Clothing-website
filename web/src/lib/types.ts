@@ -3,6 +3,8 @@ export type CategoryRef = { slug: string; name: string };
 export type Category = CategoryRef & {
   id: number;
   parent_slug: string | null;
+  /** Active products, sub-categories included (absent from older API versions). */
+  product_count?: number;
   children: Category[];
 };
 

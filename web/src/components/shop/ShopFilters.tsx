@@ -69,6 +69,10 @@ function FilterPanel({ categories, activeSlug }: { categories: Category[]; activ
   const qs = searchParams.toString();
 
   const priceError = min !== "" && max !== "" && Number(min) > Number(max) ? "Minimum is higher than maximum." : "";
+  const sizeOptions = sizeOptionsFor(departmentOf(categories, activeSlug));
+  // Leave out sections with no products yet (e.g. a new department), unless the shopper is in one.
+  const shown = (cats: Category[]) =>
+    cats.filter((c) => c.product_count !== 0 || c.slug === activeSlug || c.children.some((ch) => ch.slug === activeSlug));
 
   return (
     <div className={`space-y-8 ${pending ? "opacity-60" : ""}`} aria-busy={pending}>
@@ -93,7 +97,7 @@ function FilterPanel({ categories, activeSlug }: { categories: Category[]; activ
               All products
             </Link>
           </li>
-          {categories.map((dept) => (
+          {shown(categories).map((dept) => (
             <li key={dept.slug}>
               <Link
                 href={`/shop/${dept.slug}${qs ? `?${qs}` : ""}`}
@@ -102,7 +106,7 @@ function FilterPanel({ categories, activeSlug }: { categories: Category[]; activ
                 {dept.name}
               </Link>
               <ul className="ml-3 mt-1 space-y-1 border-l border-stone pl-3">
-                {dept.children.map((c) => (
+                {shown(dept.children).map((c) => (
                   <li key={c.slug}>
                     <Link
                       href={`/shop/${c.slug}${qs ? `?${qs}` : ""}`}
@@ -138,10 +142,11 @@ function FilterPanel({ categories, activeSlug }: { categories: Category[]; activ
         </fieldset>
       </form>
 
+      {sizeOptions.length > 0 && (
       <fieldset>
         <legend className="label">Size</legend>
         <div className="flex flex-wrap gap-2">
-          {sizeOptionsFor(departmentOf(categories, activeSlug)).map((s) => (
+          {sizeOptions.map((s) => (
             <button
               key={s.code}
               type="button"
@@ -154,6 +159,7 @@ function FilterPanel({ categories, activeSlug }: { categories: Category[]; activ
           ))}
         </div>
       </fieldset>
+      )}
 
       <label className="flex items-center gap-2 text-sm">
         <input

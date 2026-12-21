@@ -3,15 +3,17 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 
 import { NewsletterForm } from "@/components/home/NewsletterForm";
-import { site } from "@/lib/site";
+import { site, type NavLink } from "@/lib/site";
+import { StockedLinks } from "@/lib/stocked";
 
-const columns = [
+const columns: { title: string; links: NavLink[] }[] = [
   {
     title: "Shop",
     links: [
       { name: "Women", href: "/shop/women" },
       { name: "Men", href: "/shop/men" },
       { name: "Kids", href: "/shop/kids" },
+      { name: "Accessories", href: "/shop/accessories", onlyWhenStocked: "accessories" },
       { name: "African Prints", href: "/shop/women-african-prints" },
       { name: "New In", href: "/shop?sort=newest" },
     ],
@@ -61,13 +63,17 @@ export function Footer() {
             <div key={col.title}>
               <p className="mb-4 text-sm font-semibold text-ivory">{col.title}</p>
               <ul className="space-y-2.5 text-sm">
-                {col.links.map((l) => (
-                  <li key={l.href + l.name}>
-                    <Link href={l.href} className="text-stone/80 transition-colors hover:text-gold">
-                      {l.name}
-                    </Link>
-                  </li>
-                ))}
+                {col.links.map((l) =>
+                  l.onlyWhenStocked ? (
+                    <StockedLinks key={l.href} links={[l]} className="text-stone/80 transition-colors hover:text-gold" />
+                  ) : (
+                    <li key={l.href + l.name}>
+                      <Link href={l.href} className="text-stone/80 transition-colors hover:text-gold">
+                        {l.name}
+                      </Link>
+                    </li>
+                  ),
+                )}
               </ul>
             </div>
           ))}

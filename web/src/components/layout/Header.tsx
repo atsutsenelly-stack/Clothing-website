@@ -8,8 +8,10 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/context/auth";
 import { useStore } from "@/context/store";
 import { navigation } from "@/lib/site";
+import { useStockedFilter } from "@/lib/stocked";
 
 export function Header() {
+  const stocked = useStockedFilter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -35,12 +37,12 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-sm font-medium">
-            {navigation.map((item) => (
+            {stocked(navigation).map((item) => (
               <li key={item.name} className="group relative">
                 <Link href={item.href} className="py-5 transition-colors hover:text-terracotta">
                   {item.name}
                 </Link>
-                {item.children.length > 0 && (
+                {stocked(item.children).length > 0 && (
                   <div className="invisible absolute left-1/2 top-full z-50 min-w-48 -translate-x-1/2 border border-stone bg-white py-3 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     <ul>
                       <li>
@@ -48,7 +50,7 @@ export function Header() {
                           Shop all {item.name}
                         </Link>
                       </li>
-                      {item.children.map((child) => (
+                      {stocked(item.children).map((child) => (
                         <li key={child.href}>
                           <Link href={child.href} className="block px-5 py-2 text-sm text-ink-soft hover:bg-sand hover:text-ink">
                             {child.name}
@@ -158,6 +160,7 @@ function SearchBar({ onClose }: { onClose: () => void }) {
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   const { user } = useAuth();
+  const stocked = useStockedFilter();
   useEffect(() => {
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -189,14 +192,14 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         </div>
         <nav aria-label="Mobile" className="flex-1 px-4 py-4">
           <ul className="space-y-1">
-            {navigation.map((item) => (
+            {stocked(navigation).map((item) => (
               <li key={item.name}>
                 <Link href={item.href} className="block py-2.5 text-lg font-display font-semibold">
                   {item.name}
                 </Link>
-                {item.children.length > 0 && (
+                {stocked(item.children).length > 0 && (
                   <ul className="mb-2 ml-3 border-l border-stone pl-3">
-                    {item.children.map((c) => (
+                    {stocked(item.children).map((c) => (
                       <li key={c.href}>
                         <Link href={c.href} className="block py-1.5 text-sm text-ink-soft">
                           {c.name}

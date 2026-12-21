@@ -138,6 +138,18 @@ def test_related_and_categories(client, db):
     assert cats[0]["slug"] == "women" and cats[0]["children"][0]["slug"] == "women-dresses"
 
 
+def test_categories_count_active_products_so_empty_sections_can_be_hidden(client, db):
+    f.product(db, "women-011", "Pattern dress", 200)
+    f.product(db, "women-012", "Elegant dress", 250, status="draft")  # not in the shop: not counted
+    f.category(db, "accessories-bags", "Bags", "accessories")
+    db.commit()
+    cats = {c["slug"]: c for c in client.get("/api/v1/categories").json()}
+    assert cats["women"]["product_count"] == 1                    # a department counts its sub-categories
+    assert cats["women"]["children"][0]["product_count"] == 1
+    assert cats["accessories"]["product_count"] == 0
+    assert cats["accessories"]["children"][0]["product_count"] == 0
+
+
 def test_newsletter_subscribe_and_unsubscribe(client):
     import re
 

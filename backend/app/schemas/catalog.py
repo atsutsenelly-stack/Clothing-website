@@ -28,6 +28,9 @@ class CategoryRef(BaseModel):
 class CategoryOut(CategoryRef):
     id: int
     parent_slug: str | None = None
+    # Active products in this category; a department also counts its sub-categories. The website
+    # leaves empty sections (e.g. a new department) out of its menu.
+    product_count: int = 0
     children: list["CategoryOut"] = []
 
 
