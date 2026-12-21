@@ -4,6 +4,7 @@ import { Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { useAuth } from "@/context/auth";
 import { useStore } from "@/context/store";
@@ -171,7 +172,9 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     };
   }, [onClose]);
 
-  return (
+  // Rendered into <body>: the header's backdrop blur makes it the containing block for `fixed`
+  // children, which squashed the drawer to the header's 64px height on phones.
+  return createPortal(
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
       <button type="button" className="absolute inset-0 animate-fade-in bg-ink/40" aria-label="Close menu" onClick={onClose} />
       {/* Any link inside closes the drawer (event delegation). */}
@@ -221,6 +224,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           </Link>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
