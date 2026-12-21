@@ -9,6 +9,8 @@ function withScheme(value: string): string {
 // Read at build time: the rewrites below are fixed when the site is built.
 const API_URL = withScheme(process.env.API_URL || "http://localhost:8000");
 const isDev = process.env.NODE_ENV !== "production";
+// Before opening: ask search engines not to list any page (see docs/ENVIRONMENT.md, HIDE_FROM_SEARCH).
+const hideFromSearch = process.env.HIDE_FROM_SEARCH === "true";
 
 // Product images are served by the API (and later a CDN); allow that origin for <img>.
 const imageOrigins = [new URL(API_URL).origin, process.env.NEXT_PUBLIC_MEDIA_ORIGIN ?? ""].filter(Boolean).join(" ");
@@ -67,6 +69,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]),
+          ...(hideFromSearch ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
         ],
       },
     ];

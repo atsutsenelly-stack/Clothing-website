@@ -70,3 +70,5 @@ services:
         value: "24"
       - key: API_URL                # the API's address, e.g. https://nellora-shop-api.onrender.com
         sync: false
+      - key: HIDE_FROM_SEARCH
+        value: "true"               # trial products and prices: keep the shop out of Google until opening

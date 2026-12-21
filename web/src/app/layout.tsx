@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Nellora", type: "website", locale: "en_GH" },
   // Google Search Console's ownership check (the content="…" value of its HTML-tag method). Read at
   // build time: after setting it on the host, rebuild the website.
+  // HIDE_FROM_SEARCH=true (before opening): no page may be listed. Pages stay crawlable on purpose,
+  // so search engines can see this and drop anything they listed earlier.
+  ...(process.env.HIDE_FROM_SEARCH === "true" ? { robots: { index: false, follow: false } } : {}),
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION.trim() } } : {}),
 };
 
