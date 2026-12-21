@@ -42,3 +42,11 @@ def test_short_or_malformed_header_falls_back_to_the_socket_peer(hops, header):
 def test_ipv6_is_normalised(hops):
     hops(1)
     assert client_ip(request("2001:DB8::1")) == "2001:db8::1"
+
+
+def test_render_free_plan_chain_measured_on_21_dec_2026(hops):
+    # visitor -> Cloudflare -> Render -> website -> Cloudflare -> Render -> API (documentation addresses)
+    hops(6)
+    chain = "198.51.100.23, 141.101.76.30, 10.28.140.45, 74.220.51.161, 172.71.247.192, 10.28.140.45"
+    assert client_ip(request(chain)) == "198.51.100.23"
+    assert client_ip(request("6.6.6.6, " + chain)) == "198.51.100.23"  # a visitor-written entry is ignored

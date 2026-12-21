@@ -50,9 +50,9 @@ services:
       - key: FREE_DELIVERY_THRESHOLD_GHS
         value: "500"
       - key: TRUSTED_PROXY_HOPS
-        value: "0"                  # set after measuring (docs/DEPLOYMENT.md)
+        value: "6"                  # measured 21 Dec 2026: 3 hops in front of the website + 3 in front of the API
       - key: LOG_FORWARDED_FOR
-        value: "true"               # temporary, for that measurement
+        value: "false"              # set to "true" only to re-measure TRUSTED_PROXY_HOPS
 
   - type: web
     name: nellora-shop

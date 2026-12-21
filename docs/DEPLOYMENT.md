@@ -53,6 +53,10 @@ visitor and are ignored.
 Until then (`0`), everyone shares one address for rate limits. That is harmless for a small
 trial, but registration allows only 10 per hour per address.
 
+Measured on 21 December 2026, for a sign-in through the website: six entries, the visitor's address
+first, so `TRUSTED_PROXY_HOPS=6` (set in `render.yaml`). Cloudflare, Render's load balancer and a
+Render internal hop each add one entry, once in front of the website and again in front of the API.
+
 ## 1. Database (Neon)
 
 1. Create a Neon project and a database. Copy the **pooled** connection string.

@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     # Abuse protection
     # How many trusted proxies append to X-Forwarded-For in front of the API (0 = use the socket peer,
     # e.g. when uvicorn is reached directly). See client_ip() and docs/DEPLOYMENT.md.
-    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=10)
     # Temporary diagnostic: record the raw X-Forwarded-For of sign-ins in the audit log, to work out
     # TRUSTED_PROXY_HOPS on a new host. Leave off otherwise.
     log_forwarded_for: bool = False
