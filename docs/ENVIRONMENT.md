@@ -42,6 +42,7 @@ values, and **never commit the real file**: `.gitignore` excludes `.env*` except
 |---|---|---|
 | `API_URL` | yes | Where the FastAPI backend runs, as seen **from the Next.js server**. Never sent to browsers. |
 | `NEXT_PUBLIC_SITE_URL` | yes | Public website URL for SEO metadata, sitemap and links. |
+| `GOOGLE_SITE_VERIFICATION` | no | Google Search Console's ownership code (the `content` value of its HTML-tag method). Not secret. Read at build time: rebuild the website after changing it. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | no | Shown on the contact page and footer. Defaults to `nellora124@gmail.com`. |
 | `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_FACEBOOK_URL`, `NEXT_PUBLIC_TIKTOK_URL` | no | Social links; hidden when empty. |
 
