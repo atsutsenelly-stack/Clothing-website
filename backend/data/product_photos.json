@@ -2,9 +2,15 @@
   "note": "Photos of products added in the admin dashboard, kept in assets/ so that a host with a temporary disk (Render's free plan) rebuilds them on every deploy. The product itself lives in the database; seed_catalog.py builds each photo as media/products/<sku>.webp and never creates or changes the product.",
   "photos": [
     {
-      "sku": "women-085",
+      "sku": "acc-001",
       "name": "Gold necklace",
-      "image": "assets/accessories/women-085-gold-necklace.webp",
+      "image": "assets/accessories/acc-001-gold-necklace.webp",
+      "added": "2026-12-21"
+    },
+    {
+      "sku": "women-085",
+      "name": "Gold necklace (old code, removed once acc-001 is live)",
+      "image": "assets/accessories/acc-001-gold-necklace.webp",
       "added": "2026-12-21"
     }
   ]
