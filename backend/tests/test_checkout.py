@@ -8,6 +8,7 @@ import httpx
 import pytest
 from sqlalchemy import func, select
 
+from app.core.config import get_settings
 from app.db.session import utcnow
 from app.models.catalog import ProductVariant
 from app.models.commerce import Cart, Coupon, Order, Payment, PaymentEvent
@@ -154,6 +155,17 @@ def test_checkout_requires_login_and_verified_email(client, db, shop, ps):
     login(client, "new@example.com")
     client.post("/api/v1/cart/items", json={"variant_id": shop["suit_m"], "quantity": 1})
     assert checkout(client).status_code == 403
+    assert client.get("/api/v1/checkout/summary").json()["email_verification_required"] is True
+
+
+def test_unverified_customer_can_pay_when_verification_is_switched_off(client, db, shop, ps, monkeypatch):
+    # The free-hosting trial: no email can be sent, so REQUIRE_VERIFIED_EMAIL_FOR_CHECKOUT=false.
+    monkeypatch.setattr(get_settings(), "require_verified_email_for_checkout", False)
+    make_user(db, "new@example.com", verified=False)
+    login(client, "new@example.com")
+    client.post("/api/v1/cart/items", json={"variant_id": shop["suit_m"], "quantity": 1})
+    assert client.get("/api/v1/checkout/summary").json()["email_verification_required"] is False
+    assert checkout(client).status_code == 201
 
 
 def test_checkout_creates_pending_order_with_server_total(customer_client, db, shop, ps):

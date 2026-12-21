@@ -47,6 +47,12 @@ class QuoteOut(BaseModel):
     ok: bool
 
 
+class CheckoutSummaryOut(QuoteOut):
+    # Whether paying needs a confirmed email address (REQUIRE_VERIFIED_EMAIL_FOR_CHECKOUT), so the
+    # website and app don't block a customer the server would accept.
+    email_verification_required: bool
+
+
 class CheckoutIn(BaseModel):
     address_id: int | None = None
     address: AddressIn | None = None

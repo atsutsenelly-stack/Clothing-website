@@ -1544,7 +1544,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/QuoteOut"
+                  "$ref": "#/components/schemas/CheckoutSummaryOut"
                 }
               }
             }
@@ -4938,6 +4938,84 @@
           "total_pesewas"
         ],
         "title": "CheckoutOut"
+      },
+      "CheckoutSummaryOut": {
+        "properties": {
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineOut"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "subtotal_pesewas": {
+            "type": "integer",
+            "title": "Subtotal Pesewas"
+          },
+          "discount_pesewas": {
+            "type": "integer",
+            "title": "Discount Pesewas"
+          },
+          "delivery_fee_pesewas": {
+            "type": "integer",
+            "title": "Delivery Fee Pesewas"
+          },
+          "total_pesewas": {
+            "type": "integer",
+            "title": "Total Pesewas"
+          },
+          "coupon_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Code"
+          },
+          "coupon_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Error"
+          },
+          "problems": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Problems"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "email_verification_required": {
+            "type": "boolean",
+            "title": "Email Verification Required"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lines",
+          "subtotal_pesewas",
+          "discount_pesewas",
+          "delivery_fee_pesewas",
+          "total_pesewas",
+          "coupon_code",
+          "coupon_error",
+          "problems",
+          "ok",
+          "email_verification_required"
+        ],
+        "title": "CheckoutSummaryOut"
       },
       "ColourIn": {
         "properties": {

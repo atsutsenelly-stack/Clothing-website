@@ -13,7 +13,7 @@ import { useStore } from "@/context/store";
 import { api, ApiClientError } from "@/lib/client";
 import { formatCedis } from "@/lib/format";
 import { GHANA_REGIONS } from "@/lib/site";
-import type { Address, Quote } from "@/lib/types";
+import type { Address, CheckoutSummary } from "@/lib/types";
 
 type CheckoutOut = { order_number: string; reference: string; authorization_url: string; total_pesewas: number };
 
@@ -42,7 +42,7 @@ export function CheckoutForm() {
   const router = useRouter();
   const params = useSearchParams();
   const [coupon, setCoupon] = useState(params.get("coupon") ?? "");
-  const [quote, setQuote] = useState<Quote | null>(null);
+  const [quote, setQuote] = useState<CheckoutSummary | null>(null);
   const [addresses, setAddresses] = useState<Address[] | null>(null);
   const [addressId, setAddressId] = useState<number | "new" | null>(null);
   const [form, setForm] = useState(EMPTY);
@@ -76,7 +76,7 @@ export function CheckoutForm() {
     if (!user || !ready) return;
     const qs = coupon ? `?coupon_code=${encodeURIComponent(coupon)}` : "";
     let active = true;
-    api<Quote>(`/checkout/summary${qs}`)
+    api<CheckoutSummary>(`/checkout/summary${qs}`)
       .then((q) => active && setQuote(q))
       .catch(() => active && setMessage("We couldn't load your order summary. Please refresh the page."));
     return () => {
@@ -127,12 +127,14 @@ export function CheckoutForm() {
     }
   }
 
-  const canPay = !!quote && quote.ok && user.email_verified && !busy;
+  // Until the summary says otherwise, assume a confirmed email is needed (the server checks again).
+  const needsVerifying = !user.email_verified && (quote?.email_verification_required ?? true);
+  const canPay = !!quote && quote.ok && !needsVerifying && !busy;
 
   return (
     <div className="container-page py-10">
       <h1 className="text-4xl font-semibold">Checkout</h1>
-      {!user.email_verified && (
+      {needsVerifying && (
         <div className="mt-6 space-y-2">
           <VerifyBanner />
           <p className="text-sm text-ink-soft">Please verify your email before paying, so we can send your order confirmation.</p>

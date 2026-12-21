@@ -27,6 +27,8 @@ export type Quote = {
   lines: QuoteLine[]; subtotal_pesewas: number; discount_pesewas: number; delivery_fee_pesewas: number;
   total_pesewas: number; coupon_code: string | null; coupon_error: string | null; problems: string[]; ok: boolean;
 };
+/** /checkout/summary: the quote plus whether paying needs a confirmed email. */
+export type CheckoutSummary = Quote & { email_verification_required?: boolean };
 
 export type OrderStatus = "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded";
 export type OrderSummary = { number: string; status: OrderStatus; payment_status: string; total_pesewas: number; item_count: number; created_at: string };

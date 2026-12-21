@@ -122,6 +122,9 @@ export type Quote = {
   ok: boolean;
 };
 
+/** /checkout/summary: the quote plus whether paying needs a confirmed email. */
+export type CheckoutSummary = Quote & { email_verification_required?: boolean };
+
 export type OrderStatus = "pending_payment" | "paid" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded";
 
 export type OrderSummary = {

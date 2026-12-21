@@ -19,11 +19,11 @@ from app.models.user import Address, User
 from app.schemas.commerce import (
     CheckoutIn,
     CheckoutOut,
+    CheckoutSummaryOut,
     OrderOut,
     OrderPage,
     OrderSummaryOut,
     PaymentStatusOut,
-    QuoteOut,
 )
 from app.services import paystack
 from app.services.audit import audit
@@ -75,11 +75,13 @@ def _start_payment(db, order: Order, user: User, client: str) -> CheckoutOut:
                        authorization_url=init.authorization_url, total_pesewas=payment.amount_pesewas)
 
 
-@router.get("/checkout/summary", response_model=QuoteOut)
+@router.get("/checkout/summary", response_model=CheckoutSummaryOut)
 def checkout_summary(user: CurrentUser, db: DB, coupon_code: str | None = Query(default=None, max_length=40)):
     cart = get_or_create_cart(db, user)
     db.commit()
-    return quote_out(price_items(db, cart_items(cart), coupon_code))
+    q = quote_out(price_items(db, cart_items(cart), coupon_code))
+    return CheckoutSummaryOut(**q.model_dump(),
+                              email_verification_required=get_settings().require_verified_email_for_checkout)
 
 
 @router.post("/checkout", response_model=CheckoutOut, status_code=201)

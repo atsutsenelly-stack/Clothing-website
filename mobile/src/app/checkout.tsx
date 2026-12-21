@@ -9,14 +9,14 @@ import { useAuth } from "@/context/auth";
 import { api, ApiError, errorText } from "@/lib/api";
 import { PAYMENT_RETURN_URL } from "@/lib/config";
 import { colors, ui } from "@/lib/theme";
-import type { Address, CheckoutOut, Quote } from "@/lib/types";
+import type { Address, CheckoutOut, CheckoutSummary } from "@/lib/types";
 import { GHANA_REGIONS, isPaystackUrl } from "@/lib/validation";
 
 const EMPTY = { full_name: "", phone: "", line1: "", line2: "", city: "", region: "", digital_address: "" };
 
 export default function Checkout() {
   const { user } = useAuth();
-  const [quote, setQuote] = useState<Quote | null>(null);
+  const [quote, setQuote] = useState<CheckoutSummary | null>(null);
   const [addresses, setAddresses] = useState<Address[] | null>(null);
   const [addressId, setAddressId] = useState<number | "new">("new");
   const [form, setForm] = useState(EMPTY);
@@ -35,7 +35,7 @@ export default function Checkout() {
   }, []);
 
   useEffect(() => {
-    api<Quote>(`/checkout/summary${applied ? `?coupon_code=${encodeURIComponent(applied)}` : ""}`)
+    api<CheckoutSummary>(`/checkout/summary${applied ? `?coupon_code=${encodeURIComponent(applied)}` : ""}`)
       .then(setQuote)
       .catch((e) => setError(errorText(e)));
   }, [applied]);
@@ -71,10 +71,13 @@ export default function Checkout() {
     }
   }
 
+  // Until the summary says otherwise, assume a confirmed email is needed (the server checks again).
+  const needsVerifying = !user.email_verified && (quote?.email_verification_required ?? true);
+
   return (
     <KeyboardAvoidingView style={ui.screen} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
-        {!user.email_verified ? <Alert message="Please confirm your email address (see the Account tab) before paying." /> : null}
+        {needsVerifying ? <Alert message="Please confirm your email address (see the Account tab) before paying." /> : null}
         <Alert message={error} />
 
         <Text style={ui.h2}>Delivery address</Text>
@@ -117,7 +120,7 @@ export default function Checkout() {
           ))}
           <SummaryRows quote={quote} />
         </View>
-        <Button title="Pay with Paystack" onPress={pay} loading={busy} disabled={!quote.ok || !user.email_verified}
+        <Button title="Pay with Paystack" onPress={pay} loading={busy} disabled={!quote.ok || needsVerifying}
           accessibilityHint="Opens Paystack's secure payment page" />
         <Text style={[ui.muted, { textAlign: "center" }]}>Mobile Money or card on Paystack&apos;s secure page. We never see your card details.</Text>
       </ScrollView>
